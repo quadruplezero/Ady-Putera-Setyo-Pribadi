@@ -113,3 +113,11 @@ KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh gam
 ```bash
 KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh game-rumah-sakit rumah-sakit-cicak
 ```
+
+## Game kecelakaan: Uji Tabrak Cicak
+
+`game-tabrak/index.html` adalah game tabrakan mandiri dengan fisika. Pilih kendaraan, rintangan, kecepatan, dan sabuk pengaman atau helm. Setelah tabrakan, panggil ambulans untuk menolong penumpang, lalu perbaiki kendaraannya di bengkel. Mesin fisikanya [Matter.js](https://brm.io/matter-js/) 0.20.0 (lisensi MIT), sudah tertanam di berkas.
+
+```bash
+KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh game-tabrak uji-tabrak-cicak
+```

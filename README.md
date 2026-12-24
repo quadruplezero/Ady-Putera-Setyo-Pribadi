@@ -99,3 +99,9 @@ Naikkan `versionCode` di `AndroidManifest.xml` untuk setiap pembaruan, dan selal
 `game-petualangan/index.html` adalah game platformer mandiri. Buka langsung di browser. Kumpulkan catatan Prof. Cicak di lima tempat, panjat dinding, dan lepas ekor untuk mengecoh kucing.
 
 Kendali: panah atau A/D untuk jalan, spasi untuk lompat, X untuk lepas ekor, P untuk jeda. Di HP muncul tombol sentuh.
+
+Aplikasi Android (layar mendatar, offline, tanpa izin) dirakit dengan skrip yang sama:
+
+```bash
+KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh game-petualangan petualangan-cicak
+```

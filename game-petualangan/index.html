@@ -21,7 +21,7 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 #tip{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 24px));background:var(--ungu);color:#fff;border-radius:14px;padding:8px 16px;text-align:center;font-weight:700;pointer-events:none}
 #tombol{position:fixed;inset:auto 0 0;padding:0 14px 18px;display:flex;gap:12px;pointer-events:none}
 #tombol button{pointer-events:auto;touch-action:none;width:68px;height:68px;padding:0;border-radius:22px;background:#fff8e3;box-shadow:0 5px 0 #22122f99;display:grid;place-items:center}
-#tombol button.tekan{background:var(--kuning);transform:translateY(3px)}#tombol svg{width:36px}#kLompat{order:4}#kEkor{margin-left:auto}
+#tombol button.tekan{background:var(--kuning);transform:translateY(3px)}.awal #tombol{visibility:hidden}#tombol svg{width:36px}#kLompat{order:4}#kEkor{margin-left:auto}
 dialog{border:0;border-radius:28px;background:var(--krem);color:var(--ungu);padding:24px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 8px 0 #22122f;overflow:auto}
 dialog::backdrop{background:#3a235099}
 dialog h2{font-size:36px;font-weight:800;line-height:1.05}dialog h2:focus{outline:0}
@@ -54,7 +54,7 @@ const pelan=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PETA=[
 {n:'Ruang tamu',w:98,g:[[0,16,2],[19,34,2],[34,38,5],[38,52,3],[55,75,3],[75,79,8],[79,98,3]],b:[[24,5,4,1],[42,6,3,1],[60,6,3,1],[65,8,4,1]],
  catatan:[[25,7],[66,10],[77,9]],nyamuk:[[8,4,3],[17,5,2],[35,7,3],[47,5,3],[60,8,3],[84,5,5]],kecoa:[[21,32,2],[81,90,3]],kucing:[[57,73,3]],api:[],lampu:[[48,3]],pintu:[94,3],
- tip:[[3,'Jalan dengan panah atau tombol kiri dan kanan. Lompat dengan spasi atau tombol panah atas.'],[31,'Kamu cicak! Terus dorong ke arah dinding untuk memanjat.'],[53,'Awas kucing! Tekan X atau tombol ekor untuk melepas ekor. Kucing akan sibuk bermain dengannya.']]},
+ tip:[[3,'Jalan dengan panah atau tombol kiri dan kanan. Lompat dengan spasi atau tombol panah atas.','Tombol di kiri untuk jalan. Tombol panah atas untuk lompat, tahan supaya lebih tinggi.'],[31,'Kamu cicak! Terus dorong ke arah dinding untuk memanjat.'],[53,'Awas kucing! Tekan X atau tombol ekor untuk melepas ekor. Kucing akan sibuk bermain dengannya.','Awas kucing! Ketuk tombol ekor untuk melepas ekor. Kucing akan sibuk bermain dengannya.']]},
 {n:'Dapur',w:104,g:[[0,12,2],[15,26,2],[26,30,4],[30,44,2],[47,60,3],[60,63,9,'l'],[63,80,3],[83,104,3]],b:[[18,5,3,1],[22,7,3,1],[55,5,3,1],[50,7,3,1],[55,9,3,1],[88,5,4,1]],
  catatan:[[23,9],[51,9],[89,8]],nyamuk:[[5,4,3],[13,5,2],[32,5,5],[45,5,2],[61,11,2],[68,6,4],[81,6,2],[95,5,3]],kecoa:[[16,24,2],[48,58,3]],kucing:[[65,78,3]],api:[[33,2],[37,2],[41,2],[86,3],[93,3]],lampu:[[46.500,3],[64,3]],pintu:[100,3],
  tip:[[29,'Kompor menyala dan padam bergantian. Tunggu sampai apinya padam.'],[49,'Keramik mengilap terlalu licin untuk dipanjat. Cari jalan lewat rak!']]},
@@ -156,7 +156,7 @@ function lepasEkor(){if(!main||akhir||ekorSiap>0)return;ekor={x:p.x-p.h1*16,y:p.
 // ---- Gambar ----
 const cv=$('cv'),c=cv.getContext('2d');let W=800,H=480,sk=1,bawah=0;
 const sentuh=matchMedia('(pointer: coarse)').matches;
-const ukur=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.d=d;bawah=!$('tombol').hidden&&H>W?120:0;sk=Math.min((H-bawah)/(11.5*T),W/(9.5*T))};
+const ukur=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.d=d;bawah=$('tombol').hidden?0:H>W?120:64;sk=Math.min((H-bawah)/(11.5*T),W/(9.5*T))};
 addEventListener('resize',ukur);
 const kotak=(x,y,w,h,f,r=0)=>{c.fillStyle=f;c.beginPath();r?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fill()};
 const bulat=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
@@ -229,13 +229,13 @@ const HATI=on=>`<svg viewBox="0 0 24 24"><path d="M12 21C2 14 2 9 3 7c2-5 8-4 9 
 function hud(){const n=k=>ambil.filter(b=>b.k==k&&b.ok).length;$('hHati').innerHTML=[0,1,2].map(i=>HATI(i<hati)).join('');$('hHati').setAttribute('aria-label',hati+' nyawa');$('hCatatan').innerHTML=`<svg viewBox="0 0 24 24" role="img" aria-label="Catatan"><path d="M4 2h16v20H4z" fill="#fff" stroke="#3a2350" stroke-width="2" stroke-linejoin="round"/><path d="M8 7h8" stroke="#e3342f" stroke-width="2.500"/><path d="M8 12h8M8 17h5" stroke="#8a7a9c" stroke-width="2"/></svg>${n('c')}/3`;$('hNyamuk').innerHTML=`<svg viewBox="0 0 24 24" role="img" aria-label="Nyamuk"><path d="M10 11C3 9 3 2 6 2s5 4 4 9zm2 0c-1-6 2-9 5-8s1 7-5 8z" fill="#b9dcec" stroke="#3a2350"/><ellipse cx="10" cy="14" rx="7" ry="3.500" fill="#3a2350"/><circle cx="18" cy="14" r="3" fill="#3a2350"/><path d="M19 15l4 5" stroke="#3a2350" stroke-width="1.500"/></svg>${n('n')}`}
 let lalu=0,sisa=0;
 function bingkai(w){sisa+=Math.min(.1,(w-lalu)/1000||0);lalu=w;while(sisa>=DT){sisa-=DT;if(main)tick();else if(!pelan&&dlg.classList.contains('poster'))t+=DT}
- const tp=main&&P.tip.find(([x])=>Math.abs(p.x/T-x)<5);$('tip').hidden=!tp;if(tp&&$('tip').textContent!=tp[1])$('tip').textContent=tp[1];gambar();requestAnimationFrame(bingkai)}
+ const tp=main&&P.tip.find(([x])=>Math.abs(p.x/T-x)<5);$('tip').hidden=!tp;if(tp&&$('tip').dataset.t!=tp[1]+bawah){$('tip').dataset.t=tp[1]+bawah;$('tip').textContent=bawah&&tp[2]||tp[1]};gambar();requestAnimationFrame(bingkai)}
 
 // ---- Layar ----
 const dlg=$('dlg');dlg.addEventListener('cancel',e=>e.preventDefault());
 const lepas=()=>{tekan.l=tekan.r=tekan.j=0;document.querySelectorAll('.tekan').forEach(b=>b.classList.remove('tekan'))};
-function layar(html,kls,aksi){main=false;lepas();dlg.className=kls;dlg.innerHTML=html;for(const[i,f]of Object.entries(aksi))$(i).onclick=f;if(!dlg.open)dlg.showModal();const h=dlg.querySelector('h2');h.tabIndex=-1;h.focus();$('hud').hidden=kls=='poster'}
-const lanjut=()=>{dlg.className='';dlg.close();$('hud').hidden=false;document.activeElement?.blur();main=true};
+function layar(html,kls,aksi){main=false;lepas();dlg.className=kls;dlg.innerHTML=html;for(const[i,f]of Object.entries(aksi))$(i).onclick=f;if(!dlg.open)dlg.showModal();const h=dlg.querySelector('h2');h.tabIndex=-1;h.focus();$('hud').hidden=kls=='poster';document.body.classList.toggle('awal',kls=='poster')}
+const lanjut=()=>{dlg.className='';dlg.close();document.body.classList.remove('awal');$('hud').hidden=false;document.activeElement?.blur();main=true};
 const mulai=i=>{muat(i);lanjut()};
 function judul(){muat(0);layar(`<div><section><h2>Petualangan Cicak</h2><p>Angin menerbangkan catatan Prof. Cicak ke seluruh rumah. Panjat dinding, kecoh kucing, dan kumpulkan semua halamannya!</p><div id="pilih">${PETA.map((m,i)=>`<button data-l="${i}" ${i<=data.buka?'':'disabled'} aria-label="Tempat ${i+1}, ${m.n}${i<=data.buka?'':', terkunci'}">${i+1}${bintang(data.hasil[i]?.c||0)}</button>`).join('')}</div><div class="aksi"><button id="a1">${data.buka||data.hasil[0]?'Lanjut: '+PETA[data.buka].n:'Mulai bertualang'}</button><button class="dua" id="a2">${suara?'Suara: nyala':'Suara: mati'}</button></div></section>${cicak('biasa').replace('<svg ','<svg class="p" ')}</div>`,'poster',{a1:()=>mulai(data.buka),a2:()=>{suara=!suara;$('a2').textContent=suara?'Suara: nyala':'Suara: mati'}});
  $('pilih').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&!b.disabled)mulai(+b.dataset.l)}}

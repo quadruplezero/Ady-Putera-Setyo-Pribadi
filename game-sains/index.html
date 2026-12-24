@@ -61,13 +61,13 @@ dialog>*+*{margin-top:12px}
 #kabar{min-height:3em;font-weight:700}
 #resep{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 #resep div{background:#fff;border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.3}#resep svg{height:48px;width:36px;display:block;margin-bottom:4px}#resep strong{display:block;font-size:17px}
-button:disabled{cursor:default}#aduk:disabled{background:#d9cdbb;color:#5d4a6c;box-shadow:none}
+button:disabled{cursor:default}#aduk:disabled,#cek:disabled{background:#d9cdbb;color:#5d4a6c;box-shadow:none}
 #tab{display:flex;flex-wrap:wrap;gap:8px}#tab button,#pilih button{background:#fff;color:var(--ungu);box-shadow:0 3px 0 #dfd0a4;padding:6px 14px}
 #tab button[aria-pressed=true],#pilih button[aria-pressed=true]{background:var(--ungu);color:#fff;box-shadow:none}
 #eks{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:18px;align-items:center}
 #adegan{width:100%;max-height:400px;display:block;border-radius:20px;background:#86d3da}
 #kendali{display:grid;gap:12px}#kendali label{display:grid;font-weight:700}#pilih{display:flex;flex-wrap:wrap;gap:8px}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--merah);cursor:pointer}
+[hidden]{display:none!important}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--merah);cursor:pointer}
 #ucap{display:flex;gap:10px;align-items:center}#ucap svg{width:76px;flex:none}#ucap p{background:var(--ungu);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;flex:1;min-height:3.6em}
 #topik{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#topik button{background:#fff;color:var(--ungu);box-shadow:0 4px 0 #dfd0a4;text-align:left;padding:14px;font-size:19px}#topik span{display:block;font-size:15px;font-weight:500;margin-top:2px}
 .cek{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}.cek input{width:24px;height:24px;accent-color:var(--merah);margin:0}
@@ -78,8 +78,9 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--merah);curs
 #jelas{min-height:4.4em}
 #alat{display:flex;gap:14px;align-items:center;background:var(--ungu);border-radius:22px;padding:16px}
 #okuler{flex:1;aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid #22122f;outline:4px solid #7a5c96;background:#0d1030}#okuler canvas{border-radius:50%;cursor:grab}
-#peta{width:27%;flex:none;border-radius:12px;cursor:pointer;touch-action:manipulation}
-#pilih .sudah::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#1f7a33;margin-right:7px}
+#sisi{width:27%;flex:none;display:grid;gap:8px;color:#fff;text-align:center;font-weight:700;line-height:1.15}#radar{height:16px;border-radius:8px;background:#22122f;overflow:hidden}#radar i{display:block;height:100%;border-radius:8px}
+#peta{width:100%;display:block;border-radius:12px;cursor:pointer;touch-action:manipulation}
+#koleksi summary{font-weight:700;font-size:19px;min-height:44px;display:flex;align-items:center;cursor:pointer}#koleksi summary::before{content:"+";width:28px;font-size:24px}#koleksi[open] summary::before{content:"–"}#koleksi ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:10px}#koleksi li{background:#fff;border-radius:14px;padding:10px 14px;font-size:15px}#koleksi b{display:block;font-size:17px}
 .terbang{position:fixed;width:36px;height:36px;margin:-18px;border-radius:50%;border:3px solid var(--ungu);pointer-events:none;z-index:5}
 @media(max-width:680px){
 #mesin{grid-template:auto minmax(0,34%) minmax(0,1fr) auto/minmax(0,1fr);padding:10px;gap:9px}
@@ -124,7 +125,7 @@ const M=[
 const rumus=f=>f.replace(/\d/g,d=>'<tspan>'+'₀₁₂₃₄₅₆₇₈₉'[d]+'</tspan>').replace(/<\/?tspan>/g,'');
 const pelan=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let data={bintang:{},rekor:0};try{data={...data,...JSON.parse(localStorage.labCicak||'{}')}}catch{}
-if(!data.stok){data.stok={};for(const i in data.bintang)data.stok[i]=1}data.ramuan??={};data.resep??={};data.eks??={};data.kuis??={};data.teliti??={};
+if(!data.stok){data.stok={};for(const i in data.bintang)data.stok[i]=1}data.ramuan??={};data.resep??={};data.eks??={};data.kuis??={};data.teliti??={};data.hilang??={...data.teliti};
 const simpan=()=>{try{localStorage.labCicak=JSON.stringify(data)}catch{}};
 const berikut=()=>{const i=M.findIndex((_,i)=>!data.bintang[i]);return i<0?0:i};
 
@@ -511,46 +512,63 @@ const KECIL=[
 ];
 LANGIT.forEach((b,i)=>{b.id='t'+i;b.p=20+i*37%61});KECIL.forEach((b,i)=>{b.id='m'+i;b.p=24+i*43%57});
 function teliti(kembali){
- let alat=0,benda=LANGIT,LW=800,LH=1200,px=400,py=600,z=1.5,fok=50,sasar=0,seret=null;
- layar(`<h2>Ruang teliti</h2><p id="hitung"></p><div id="tab"><button id="t0">Teleskop</button><button id="t1">Mikroskop</button></div><div id="ucap"><span id="muka"></span><p id="kata" aria-live="polite"></p></div><div id="eks"><div id="alat"><div id="okuler"><canvas id="lensa" width="800" height="800" tabindex="0" role="img"></canvas></div><svg id="peta" aria-hidden="true"></svg></div><div id="kendali"><label for="zum"><span id="nZum"></span><input type="range" id="zum" min="1" max="8" step="0.1"></label><label for="fok">Putar fokus sampai gambar tajam<input type="range" id="fok" min="0" max="100"></label><button id="cek">Teliti benda ini</button><div id="pilih"></div></div></div><p id="nota"></p><div class="aksi"><button class="dua" id="a1">Kembali</button></div>`,'lebar',{a1:kembali,t0:()=>pasang(0),t1:()=>pasang(1)});
+ let alat=0,benda=LANGIT,LW=800,LH=1200,px=400,py=600,z=1.5,fok=50,sasar=0,seret=null,lenyap=null,jejak=[],suhu='';
+ layar(`<h2>Ruang teliti</h2><p id="hitung"></p><div id="tab"><button id="t0">Teleskop</button><button id="t1">Mikroskop</button></div><div id="ucap"><span id="muka"></span><p id="kata" aria-live="polite"></p></div><div id="eks"><div id="alat"><div id="okuler"><canvas id="lensa" width="800" height="800" tabindex="0" role="img"></canvas></div><div id="sisi"><svg id="peta" aria-hidden="true"></svg><span id="nRadar" aria-live="polite"></span><div id="radar" role="meter" aria-label="Radar jarak benda" aria-valuemin="0" aria-valuemax="100"><i></i></div></div></div><div id="kendali"><label for="zum"><span id="nZum"></span><input type="range" id="zum" min="1" max="8" step="0.1"></label><label for="fok">Putar fokus sampai gambar tajam<input type="range" id="fok" min="0" max="100"></label><button id="cek">Teliti benda ini</button><div id="pilih"></div></div></div><details id="koleksi"><summary></summary><ul></ul></details><p id="nota"></p><div class="aksi"><button id="balik">Sembunyikan lagi semua</button><button class="dua" id="a1">Kembali</button></div>`,'lebar',{a1:kembali,t0:()=>pasang(0),t1:()=>pasang(1)});
  const kv=$('lensa'),c=kv.getContext('2d'),semua=[...LANGIT,...KECIL];
  const kata=(t,m='biasa')=>{$('kata').textContent=t;$('muka').innerHTML=cicak(m)};
- const ada=()=>alat?[benda[sasar]]:benda;
- const dekat=()=>{const b=ada().reduce((a,b)=>Math.hypot(b.x-px,b.y-py)<Math.hypot(a.x-px,a.y-py)?b:a);return[b,Math.hypot(b.x-px,b.y-py)*z]};
+ const sisa=()=>benda.filter(b=>!data.hilang[b.id]),ada=()=>alat?sisa().filter(b=>b==benda[sasar]):sisa();
+ const dekat=()=>{const d=ada();if(!d.length)return[null,1e9];const b=d.reduce((a,b)=>Math.hypot(b.x-px,b.y-py)<Math.hypot(a.x-px,a.y-py)?b:a);return[b,Math.hypot(b.x-px,b.y-py)*z]};
+ // sebar benda di tempat acak, tidak langsung terlihat dari titik awal
+ const sebar=()=>{const w=benda==KECIL?400:800,h=w*1.5,m=w*.13,taruh=[];for(const b of benda){let n=0;do{b.x=m+Math.random()*(w-2*m);b.y=m+Math.random()*(h-2*m)}while(n++<300&&(Math.hypot(b.x-w/2,b.y-h/2)<w*.25||(!alat&&taruh.some(t=>Math.hypot(b.x-t.x,b.y-t.y)<170))));taruh.push(b)}jejak=[]};
+ const TAMPAK=2.5; // di bawah perbesaran ini benda tampak seperti bintang atau bintik biasa
+ const radar=()=>{const b=benda[sasar],n=b&&!data.hilang[b.id]?Math.max(0,1-Math.hypot(b.x-px,b.y-py)/(LW*1.1)):0,t=!n&&!b?'-':n>.955?'Di sini!':n>.8?'Panas':n>.55?'Hangat':'Dingin';
+  $('radar').setAttribute('aria-valuenow',Math.round(n*1000)/10);const i=$('radar').firstElementChild;i.style.width=n*100+'%';i.style.background=n>.8?'#ff5a4f':n>.55?'#ffc933':'#58b7e8';
+  if(t!=suhu){$('nRadar').textContent='Radar: '+t;if(t=='Panas'&&suhu=='Hangat')nada(520,.1,'sine');if(t=='Di sini!')nada(880,.18,'sine');suhu=t}};
  const gambarLensa=()=>{
   c.setTransform(2,0,0,2,0,0);
   if(alat){const g=c.createRadialGradient(200,200,40,200,200,210);g.addColorStop(0,'#fffdf2');g.addColorStop(1,'#e8dcae');c.fillStyle=g;c.fillRect(0,0,400,400)}
   else{const g=c.createLinearGradient(0,0,400,400);g.addColorStop(0,'#1a2060');g.addColorStop(1,'#0c0f33');c.fillStyle=g;c.fillRect(0,0,400,400)}
   for(let i=0;i<(alat?60:420);i++){const x=(semu(i)*LW-px)*z+200,y=(semu(i+999)*LH-py)*z+200;if(x>0&&x<400&&y>0&&y<400)bulat(c,x,y,.8+semu(i+50)*1.5,alat?'#cbb98a':i%5?'#fff':'#ffe08a')}
-  for(const b of ada()){const x=(b.x-px)*z+200,y=(b.y-py)*z+200;if(Math.abs(x-200)<450&&Math.abs(y-200)<450){c.save();c.translate(x,y);c.scale(.17*z,.17*z);b.g(c);c.restore()}}
+  for(const b of ada()){const x=(b.x-px)*z+200,y=(b.y-py)*z+200;if(z<TAMPAK)bulat(c,x,y,1.8,alat?'#cbb98a':'#fff');else if(Math.abs(x-200)<450&&Math.abs(y-200)<450){c.save();c.translate(x,y);c.scale(.17*z,.17*z);b.g(c);c.restore()}}
+  if(lenyap){const u=Math.min(1,(performance.now()-lenyap.t)/900),x=(lenyap.b.x-px)*z+200,y=(lenyap.b.y-py)*z+200,k=.17*z*(1-u*u);
+   c.save();c.translate(x,y);c.globalAlpha=1-u;if(k>.01){c.save();c.rotate(u*1.5);c.scale(k,k);lenyap.b.g(c);c.restore()}
+   for(let i=0;i<18;i++){const q=i*.349,d=30+u*(80+semu(i)*80);bulat(c,Math.cos(q)*d,Math.sin(q)*d,(3+semu(i+9)*6)*(1-u*.6),['#ffc933','#ff7d5c',alat?'#8a4fd0':'#fff'][i%3])}c.restore()}
   c.strokeStyle=alat?'#3a235066':'#ffffff80';c.lineWidth=1.5;c.beginPath();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){c.moveTo(200+a*150,200+b*150);c.lineTo(200+a*185,200+b*185)}c.stroke();
   // blur lewat CSS karena filter kanvas tidak didukung semua browser
-  const kabur=Math.max(0,Math.abs(fok-dekat()[0].p)-4);kv.style.filter=kabur?`blur(${Math.min(12,kabur*.3)}px)`:'';
+  const kabur=Math.max(0,Math.abs(fok-((lenyap?.b||dekat()[0])?.p??fok))-4);kv.style.filter=kabur?`blur(${Math.min(12,kabur*.3)}px)`:'';
   $('nZum').textContent=`Perbesaran ${Math.round(z*(alat?50:25))} kali`;
+  if(z>=TAMPAK&&!jejak.some(([x,y])=>Math.hypot(x-px,y-py)<LW*.07))jejak=[...jejak,[px,py]].slice(-90);radar();
   $('peta').setAttribute('viewBox',`0 0 ${LW} ${LH}`);const u=LW/100;
-  $('peta').innerHTML=`<rect width="${LW}" height="${LH}" fill="${alat?'#fff8e3':'#141a4d'}"/>${ada().map(b=>`<circle cx="${b.x}" cy="${b.y}" r="${3.5*u}" fill="${data.teliti[b.id]?'#58c46e':alat?'#8a3a75':'#ffe08a'}"/>`).join('')}<circle cx="${px}" cy="${py}" r="${Math.max(6*u,200/z)}" fill="none" stroke="#ff5a4f" stroke-width="${2*u}"/>`;
-  const[b,l]=dekat();kv.setAttribute('aria-label',`Pandangan ${alat?'mikroskop':'teleskop'}. ${l<70?`${b.n} di tengah, ${kabur?'masih kabur':'sudah tajam'}`:`Benda terdekat di ${Math.abs(b.y-py)>Math.abs(b.x-px)?(b.y<py?'atas':'bawah'):b.x<px?'kiri':'kanan'}`}. Geser dengan tombol panah.`)};
+  $('peta').innerHTML=`<rect width="${LW}" height="${LH}" fill="${alat?'#fff8e3':'#141a4d'}"/>${jejak.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${9*u}" fill="${alat?'#e6d6a4':'#3a4694'}"/>`).join('')}<circle cx="${px}" cy="${py}" r="${Math.max(6*u,200/z)}" fill="none" stroke="#ff5a4f" stroke-width="${2*u}"/>`;
+  const[b,l]=dekat();kv.setAttribute('aria-label',`Pandangan ${alat?'mikroskop':'teleskop'}. ${b&&l<90&&z>=TAMPAK?`${b.n} di tengah, ${kabur?'masih kabur':'sudah tajam'}`:'Belum ada benda di tengah'}. Radar: ${suhu}. Geser dengan tombol panah.`)};
  const geser=(x,y)=>{px=Math.max(0,Math.min(LW,x));py=Math.max(0,Math.min(LH,y));gambarLensa()};
- const rak=()=>{$('hitung').textContent=`${semua.filter(b=>data.teliti[b.id]).length} dari ${semua.length} benda sudah diteliti. Setiap temuan baru memberi 1 bahan ramuan.`;
-  $('pilih').innerHTML=benda.map((b,i)=>`<button data-b="${i}" class="${data.teliti[b.id]?'sudah':''}" aria-pressed="${i==sasar}" aria-label="${b.n}${data.teliti[b.id]?', sudah diteliti':''}">${b.n}</button>`).join('')};
- const arah=i=>{sasar=i;const b=benda[i];z=1.5;fok=b.p>50?8:92;$('zum').value=z;$('fok').value=fok;if(alat){px=LW/2;py=LH/2}
-  kata(alat?`${b.n}: ${b.k} Geser ke benda, perbesar, lalu atur fokus.`:`Cari ${b.n}. ${b.k} Geser langit atau ketuk peta, perbesar, lalu atur fokus.`);rak();gambarLensa()};
+ const rak=()=>{$('hitung').textContent=`${semua.filter(b=>data.teliti[b.id]).length} dari ${semua.length} benda ditemukan. Cari benda yang hilang. Setiap temuan baru memberi 1 bahan ramuan.`;
+  $('pilih').innerHTML=benda.map((b,i)=>data.hilang[b.id]?'':`<button data-b="${i}" aria-pressed="${i==sasar}">${b.n}</button>`).join('');
+  const k=semua.filter(b=>data.teliti[b.id]);$('koleksi').hidden=!k.length;$('koleksi').children[0].textContent=`Koleksi: ${k.length} benda`;$('koleksi').children[1].innerHTML=k.map(b=>`<li><b>${b.n}</b>${b.f}</li>`).join('');
+  $('balik').hidden=sisa().length==benda.length;$('cek').disabled=!sisa().length};
+ const kosong=()=>kata(`Semua benda ${alat?'mikroskop':'langit'} sudah ditemukan! Tekan Sembunyikan lagi semua untuk mencarinya di tempat baru.`,'senang');
+ const arah=i=>{lenyap=null;sasar=i;const b=benda[i];if(!b){kosong();rak();return gambarLensa()}z=3;fok=b.p>50?8:92;$('zum').value=z;$('fok').value=fok;if(alat){px=LW/2;py=LH/2}
+  kata(`${b.n} hilang! ${b.k} Geser lensa atau ketuk peta, dan ikuti radar sampai panas.`);rak();gambarLensa()};
  const pasang=i=>{alat=i;benda=i?KECIL:LANGIT;[LW,LH]=i?[400,600]:[800,1200];px=LW/2;py=LH/2;$('t0').setAttribute('aria-pressed',!i);$('t1').setAttribute('aria-pressed',!!i);
-  $('nota').textContent=i?'Gambar disederhanakan agar mudah dikenali.':'Ukuran, jarak, dan posisi benda tidak sesuai skala. Di dunia nyata, jangan pernah mengarahkan teleskop ke Matahari.';
-  arah(Math.max(0,benda.findIndex(b=>!data.teliti[b.id])))};
+  sebar();$('nota').textContent=i?'Gambar disederhanakan agar mudah dikenali.':'Ukuran, jarak, dan posisi benda tidak sesuai skala. Di dunia nyata, jangan pernah mengarahkan teleskop ke Matahari.';
+  arah(benda.findIndex(b=>!data.hilang[b.id]))};
  $('zum').oninput=e=>{z=+e.target.value;gambarLensa()};$('fok').oninput=e=>{fok=+e.target.value;gambarLensa()};
- $('pilih').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=+b.dataset.b;arah(i);$('pilih').children[i].focus({preventScroll:true});dlg.scrollTop=0};
- $('peta').onclick=e=>{const q=$('peta').getBoundingClientRect();const x=(e.clientX-q.left)/q.width*LW,y=(e.clientY-q.top)/q.height*LH,b=ada().find(b=>Math.hypot(b.x-x,b.y-y)<LW*.08);b?geser(b.x,b.y):geser(x,y)};
+ $('pilih').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=+b.dataset.b;arah(i);$('pilih').querySelector(`[data-b="${i}"]`).focus({preventScroll:true});dlg.scrollTop=0};
+ $('peta').onclick=e=>{const q=$('peta').getBoundingClientRect();const x=(e.clientX-q.left)/q.width*LW,y=(e.clientY-q.top)/q.height*LH;geser(x,y)};
  kv.onpointerdown=e=>{seret=[e.clientX,e.clientY];kv.setPointerCapture(e.pointerId)};
  kv.onpointermove=e=>{if(!seret)return;const u=400/kv.clientWidth/z;geser(px-(e.clientX-seret[0])*u,py-(e.clientY-seret[1])*u);seret=[e.clientX,e.clientY]};
  kv.onpointerup=kv.onpointercancel=()=>{seret=null};
  kv.onkeydown=e=>{const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();geser(px+a[0]*30/z,py+a[1]*30/z)}};
  $('cek').onclick=()=>{const[b,l]=dekat();
-  if(l>70)return kata('Belum ada benda di tengah lensa. Geser dulu sampai bendanya di tengah.','panik');
+  if(!b&&!sisa().length)return kosong();
+  if(!b||l>90||z<TAMPAK)return kata('Belum ada benda di tengah lensa. Ikuti radar sampai panas, dan perbesar minimal '+Math.ceil(TAMPAK*(alat?50:25))+' kali supaya bendanya terlihat.','panik');
   if(z<4)return kata('Sudah di tengah, tapi masih terlalu kecil. Naikkan perbesarannya.','panik');
   if(Math.abs(fok-b.p)>6)return kata('Gambarnya masih kabur. Putar fokus pelan-pelan sampai tajam.','panik');
   const baru=!data.teliti[b.id];let h='';if(baru){const m=acak([0,1,1,2,3,4,5,8,13]);data.teliti[b.id]=1;data.stok[m]=(data.stok[m]||0)+1;simpan();h=` Bahan ramuan: +1 ${M[m].n}.`}
-  [659,880].forEach((f,i)=>setTimeout(()=>nada(f,.2,'sine'),i*120));sasar=benda.indexOf(b);rak();gambarLensa();kata(`${b.n}! ${b.f}${h}`,'senang')};
+  [659,880].forEach((f,i)=>setTimeout(()=>nada(f,.2,'sine'),i*120));data.hilang[b.id]=1;simpan();sasar=benda.findIndex(b=>!data.hilang[b.id]);rak();
+  kata(`${b.n}! ${b.f}${h}${sisa().length?` Berikutnya, cari ${benda[sasar].n}.`:' Semua benda di alat ini sudah ditemukan!'}`,'senang');
+  const l0=lenyap={b,t:performance.now()};if(pelan){lenyap=null;gambarLensa()}else{const main=()=>{if(lenyap!=l0||!kv.isConnected)return;if(performance.now()-l0.t>900)lenyap=null;gambarLensa();if(lenyap)requestAnimationFrame(main)};main()}};
+ $('balik').onclick=()=>{benda.forEach(b=>delete data.hilang[b.id]);simpan();sebar();arah(0);dlg.scrollTop=0};
  pasang(0)}
 function judul(){const n=berikut(),ada=Object.keys(data.bintang).length;
  layar(`<div><section><h2>Lab Cicak</h2><p>Prof. Cicak mau merakit 15 molekul. Tembak atom yang tepat, halau radikal bebas, dan racik ramuan sebelum labnya kepanasan!</p><div class="aksi"><button id="a1">${ada&&n?'Lanjut ke molekul '+(n+1):'Mulai meracik'}</button><button class="dua" id="a4">Meja eksperimen</button><button class="dua" id="a3">Meja ramuan</button><button class="dua" id="a6">Ruang teliti</button><button class="dua" id="a5">Kuis</button><button class="dua" id="a2">Buku lab</button></div></section>${cicak('biasa')}</div>`,'poster',{a1:()=>mulai(n),a2:()=>buku(judul),a3:()=>meja(judul),a4:()=>eksperimen(judul),a5:()=>kuis(judul),a6:()=>teliti(judul)})}

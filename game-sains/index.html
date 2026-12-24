@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Lab Cicak</title>
-<meta name="claude:search" content="Lab Cicak adalah game sains berbahasa Indonesia. Pemain menangkap atom yang memantul di tabung kaca untuk merakit 15 molekul, dari hidrogen sampai glisin, dengan menghitung jumlah ikatan tiap atom sebelum lab kepanasan. Bergaya kartun kuning cerah dengan profesor cicak. Game edukasi kimia, puzzle molekul, arcade.">
+<meta name="claude:search" content="Lab Cicak adalah game sains berbahasa Indonesia. Pemain menembak atom di tabung kaca dengan meriam untuk merakit 15 molekul, menghitung ikatan tiap atom, menghalau radikal bebas, lalu mencampur molekul jadi ramuan di kuali. Bergaya kartun kuning cerah dengan profesor cicak. Game edukasi kimia, puzzle molekul, tembak-tembakan, arcade.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
@@ -25,7 +25,7 @@ header button{padding:6px 12px;font-size:15px}
 #bicara{display:flex;gap:10px;align-items:center}
 #bicara svg{width:112px;flex:none}
 #pesan{background:var(--ungu);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;flex:1}
-#rumah{background:var(--ungu);border-radius:28px;box-shadow:0 6px 0 #22122f;padding:14px;display:grid;grid-template:minmax(0,1fr)/34px minmax(0,1fr);gap:12px;min-height:0}
+#rumah{background:var(--ungu);border-radius:28px;box-shadow:0 6px 0 #22122f;padding:14px;display:grid;grid-template:minmax(0,1fr) auto/34px minmax(0,1fr);gap:12px;min-height:0}
 #termo{background:#22122f;border-radius:17px;position:relative;overflow:hidden}
 #termo i{position:absolute;inset:auto 5px 5px;height:10%;border-radius:12px;background:var(--merah);transition:height .2s}
 #termo::after{content:"";position:absolute;inset:5px;background:repeating-linear-gradient(0deg,transparent 0 9%,#ffffff55 9% 10%)}
@@ -50,12 +50,24 @@ dialog>*+*{margin-top:12px}
 #buku button{background:#fff;color:var(--ungu);box-shadow:0 4px 0 #dfd0a4;text-align:left;padding:12px;font-size:16px;display:grid;gap:2px;align-content:start}
 #buku button:disabled{background:#efe3c0;color:#6b5a78;box-shadow:none;cursor:default}
 #buku strong{font-size:24px}#buku .bintang svg{width:18px}
+#sabuk{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#sabuk button{background:var(--ungu2);box-shadow:none;padding:2px 6px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px}
+#sabuk button:disabled{background:#2c193d;color:#b9a8c8;cursor:default}#sabuk button:disabled svg{opacity:.35}
+#sabuk svg{height:36px;width:27px;flex:none}
+#meja{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:center}
+#kuali{width:100%;max-height:300px;display:block}
+#bahan{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}
+#bahan button{background:#fff;color:var(--ungu);box-shadow:0 3px 0 #dfd0a4;padding:6px 12px}#bahan button[aria-pressed=true]{background:var(--ungu);color:#fff;box-shadow:none}
+#kabar{min-height:3em;font-weight:700}
+#resep{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#resep div{background:#fff;border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.3}#resep svg{height:48px;width:36px;display:block;margin-bottom:4px}#resep strong{display:block;font-size:17px}
+button:disabled{cursor:default}#aduk:disabled{background:#d9cdbb;color:#5d4a6c;box-shadow:none}
 .terbang{position:fixed;width:36px;height:36px;margin:-18px;border-radius:50%;border:3px solid var(--ungu);pointer-events:none;z-index:5}
 @media(max-width:680px){
-#mesin{grid-template:auto minmax(0,42%) minmax(0,1fr) auto/minmax(0,1fr);padding:10px;gap:9px}
-header{gap:6px 10px}header h1{font-size:22px;flex:1 0 40%}header b{font-size:18px}header button{padding:4px 6px;font-size:15px;flex:1 1 30%}
+#mesin{grid-template:auto minmax(0,34%) minmax(0,1fr) auto/minmax(0,1fr);padding:10px;gap:9px}
+header{gap:6px 10px}header h1{display:none}header span{flex:1 1 40%}header b{font-size:18px}header button{padding:4px 6px;font-size:15px;flex:1 1 20%}#sabuk{gap:5px}#sabuk button{padding:2px;gap:2px}#sabuk svg{height:30px;width:22px}#meja{grid-template-columns:minmax(0,1fr);gap:8px}#kuali{max-height:190px}
 #kerja{padding:10px 12px;gap:4px}#kerja h2{font-size:21px}#bicara svg{width:62px}#pesan{padding:7px 11px;font-size:15px;line-height:1.25}
-#rumah{padding:9px;gap:8px;grid-template:minmax(0,1fr)/24px minmax(0,1fr)}footer{font-size:14px;gap:4px 12px}
+#rumah{padding:9px;gap:8px;grid-template:minmax(0,1fr) auto/24px minmax(0,1fr)}footer{font-size:14px;gap:4px 12px}
 .poster{background:radial-gradient(circle at 50% 28%,#ffe48a 0 30%,#ffd658 30.2% 48%,var(--kuning) 48.2%)}
 .poster>div{grid-template-columns:1fr;align-content:center;gap:8px}.poster svg{order:-1;max-height:44dvh}.poster p{margin:12px 0}
 }
@@ -63,9 +75,9 @@ header{gap:6px 10px}header h1{font-size:22px;flex:1 0 40%}header b{font-size:18p
 </style></head><body>
 <main id="mesin">
 <header><h1>Lab Cicak</h1><span>Skor <b id="skor">0</b></span><span>Kombo <b id="kombo">x1</b></span>
-<button class="dua" id="bBuku">Buku lab</button><button class="dua" id="bSuara" aria-pressed="true">Suara: nyala</button><button class="dua" id="bJeda">Jeda</button></header>
+<button class="dua" id="bRamuan">Ramuan</button><button class="dua" id="bBuku">Buku</button><button class="dua" id="bSuara">Suara</button><button class="dua" id="bJeda">Jeda</button></header>
 <section id="kerja"><h2 id="judul"></h2><svg id="denah" role="img"></svg><div id="bicara"><span id="prof"></span><p id="pesan" aria-live="polite"></p></div></section>
-<section id="rumah"><div id="termo" role="meter" aria-label="Suhu lab" aria-valuemin="0" aria-valuemax="100"><i></i></div><canvas id="tabung" aria-label="Tabung berisi atom. Ketuk atom, atau tekan tombol H, O, N, C, L di keyboard."></canvas></section>
+<section id="rumah"><div id="termo" role="meter" aria-label="Suhu lab" aria-valuemin="0" aria-valuemax="100"><i></i></div><canvas id="tabung" tabindex="0" role="img" aria-label="Tabung berisi atom dan meriam. Ketuk untuk menembak. Di keyboard: panah kiri dan kanan membidik, spasi menembak, H, O, N, C, L menembak unsur itu, R menembak radikal, 1 sampai 5 memakai ramuan."></canvas><div id="sabuk"></div></section>
 <footer id="kunci"></footer>
 </main>
 <dialog id="dlg"></dialog>
@@ -94,6 +106,7 @@ const M=[
 const rumus=f=>f.replace(/\d/g,d=>'<tspan>'+'₀₁₂₃₄₅₆₇₈₉'[d]+'</tspan>').replace(/<\/?tspan>/g,'');
 const pelan=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let data={bintang:{},rekor:0};try{data={...data,...JSON.parse(localStorage.labCicak||'{}')}}catch{}
+if(!data.stok){data.stok={};for(const i in data.bintang)data.stok[i]=1}data.ramuan??={};data.resep??={};
 const simpan=()=>{try{localStorage.labCicak=JSON.stringify(data)}catch{}};
 const berikut=()=>{const i=M.findIndex((_,i)=>!data.bintang[i]);return i<0?0:i};
 
@@ -117,12 +130,22 @@ ${m=='panik'||g?'<path d="M104 128q10-12 20 0t20 0" fill="none" stroke="#3a2350"
 </svg>`};
 const bintang=n=>`<div class="bintang" role="img" aria-label="${n} dari 3 bintang">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z" fill="${i<n?'#ffb400':'#d9cdbb'}" stroke="#3a2350"/></svg>`).join('')}</div>`;
 
+// Ramuan: b = nomor molekul yang dicampur
+const X=[
+{id:'roket',n:'Ramuan roket',w:'#ff7a1a',b:[0,2],e:'5 tembakan mengejar atom yang benar',c:'Dua gas: yang paling ringan dan yang kamu hirup.',s:'Hidrogen dan oksigen cair memang dipakai sebagai bahan bakar roket.'},
+{id:'asap',n:'Asap putih',w:'#a9a3b8',b:[3,4],e:'Atom dan radikal melambat 10 detik',c:'Penghuni lambung bertemu si bau menyengat.',s:'Uap HCl dan amonia membentuk asap putih amonium klorida.'},
+{id:'soda',n:'Buih soda',w:'#25a9d6',b:[1,5],e:'Menyapu radikal dan atom yang tidak perlu',c:'Air diberi gelembung.',s:'CO₂ yang larut dalam air membuat minuman bersoda.'},
+{id:'perisai',n:'Antiseptik',w:'#8a4fd0',b:[1,8],e:'Menangkal 3 kesalahan atau serangan',c:'Air dan kerabatnya yang kelebihan oksigen.',s:'Hidrogen peroksida encer dipakai sebagai antiseptik.'},
+{id:'dingin',n:'Kompres dingin',w:'#2467d8',b:[1,13],e:'Suhu lab turun 50',c:'Air dan pupuk putih dari sawah.',s:'Urea menyerap panas saat larut dalam air, sehingga dipakai di kompres dingin instan.'}
+];
+const botol=w=>`<svg viewBox="0 0 36 48" aria-hidden="true"><path d="M13 5h10v13l9 17q3 10-8 10H12Q1 45 4 35l9-17z" fill="#d8f6f5" stroke="#1d1029" stroke-width="2.5"/><path d="M9 28h18l4 8q2 7-7 7H12q-9 0-7-7z" fill="${w}"/><path d="M10 6h16" stroke="#c98a4b" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="35" r="2.500" fill="#fff"/><circle cx="21" cy="38" r="1.800" fill="#fff"/></svg>`;
+
 // Suara
 let ac,suara=true;
 const nada=(f,d=.12,t='triangle',ke=f)=>{if(!suara)return;try{ac??=new AudioContext;const o=ac.createOscillator(),g=ac.createGain(),w=ac.currentTime;o.type=t;o.frequency.setValueAtTime(f,w);o.frequency.exponentialRampToValueAtTime(ke,w+d);g.gain.setValueAtTime(.13,w);g.gain.exponentialRampToValueAtTime(.001,w+d);o.connect(g).connect(ac.destination);o.start();o.stop(w+d)}catch{}};
 
 // Keadaan
-let lv=0,isi=[],urut=[],skor=0,skorAwal=0,kombo=1,panas=10,salah=0,main=false,atom=[],serpih=[],esT=7,mood='',goyang=0;
+let lv=0,isi=[],urut=[],skor=0,skorAwal=0,kombo=1,panas=10,salah=0,main=false,atom=[],serpih=[],esT=7,radT=6,peluru=[],isiUlang=0,sudut=0,efek={},mood='',goyang=0;
 const tier=()=>lv/5|0, aktif=()=>urut.find(i=>!isi[i]);
 const ganti=m=>{if(m!=mood){mood=m;$('prof').innerHTML=cicak(m)}};
 const hitung=(m,i)=>m.b.reduce((s,b)=>s+(b[0]==i||b[1]==i?b[2]:0),0);
@@ -146,15 +169,16 @@ function kunci(){const e=lv==3?['H','Cl']:['H','O','N','C'];$('kunci').innerHTML
 const cv=$('tabung'),cx=cv.getContext('2d');let W=300,H=300,R=24;
 const ukur=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!b.width)return;W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);R=Math.max(22,Math.min(34,Math.sqrt(W*H)/15))};
 const roTabung=new ResizeObserver(ukur);roTabung.observe(cv);
+const lantai=()=>H-Math.max(46,R*1.7);
 const acak=a=>a[Math.random()*a.length|0];
 function lahir(e){const t=Math.random()*6.283,v=(pelan?22:[42,58,76][tier()])*(.7+Math.random()*.6);
- let x,y,n=0;do{x=R+Math.random()*(W-2*R);y=R+Math.random()*(H-2*R)}while(n++<25&&atom.some(a=>Math.hypot(a.x-x,a.y-y)<2.2*R));
+ let x,y,n=0;do{x=R+Math.random()*(W-2*R);y=R+Math.random()*(lantai()-2*R)}while(n++<25&&atom.some(a=>Math.hypot(a.x-x,a.y-y)<2.2*R));
  atom.push({e,x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v,p:Math.random()*6,u:0})}
 function isiTabung(){
- const ak=aktif();if(ak===undefined)return;const butuh=M[lv].a[ak][0],pool=lv==3?['H','Cl','O']:['H','O','N','C'],mx=Math.min(15,Math.max(8,W*H/(R*R*13)|0));
- while(atom.filter(a=>a.e==butuh).length<2){if(atom.length>=mx+2){const i=atom.findIndex(a=>U[a.e]&&a.e!=butuh);if(i<0)break;atom.splice(i,1)}lahir(butuh)}
- while(atom.length<mx)lahir(acak(pool));
- if(tier()==2&&atom.filter(a=>a.e=='rad').length<2)lahir('rad');
+ const ak=aktif();if(ak===undefined)return;const butuh=M[lv].a[ak][0],pool=lv==3?['H','Cl','O']:['H','O','N','C'],mx=Math.min(15,Math.max(7,W*lantai()/(R*R*14)|0));
+ const biasa=()=>atom.filter(a=>U[a.e]).length;
+ while(atom.filter(a=>a.e==butuh).length<2){if(biasa()>=mx+2){const i=atom.findIndex(a=>U[a.e]&&a.e!=butuh);if(i<0)break;atom.splice(i,1)}lahir(butuh)}
+ if(!(efek.bersih>0))while(biasa()<mx)lahir(acak(pool));
 }
 function lukis(a){
  const r=R*Math.min(1,a.u*4)*(a.e=='H'?.88:1);if(r<=0)return;cx.save();cx.translate(a.x,a.y);cx.lineWidth=2.5;cx.strokeStyle='#3a2350';cx.lineCap='round';
@@ -171,68 +195,131 @@ let lalu=0;
 function detak(w){
  const dt=Math.min(.04,(w-lalu)/1000||0);lalu=w;
  if(main){
-  panas+=dt*(lv?[1.5,1.9,2.1][tier()]:.9);esT-=dt;
+  panas+=dt*(lv?[1.5,1.9,2.1][tier()]:.9);esT-=dt;radT-=dt;isiUlang-=dt;
+  const lm=efek.lambat>0?.35:1;efek.lambat-=dt;if(efek.bersih>0&&(efek.bersih-=dt)<=0)isiTabung();
+  if(lv>1&&radT<0){radT=[8,7,5.5][tier()];const x=R*2+Math.random()*(W-4*R);atom.push({e:'rad',x,y:R,vx:0,vy:0,p:0,u:0,x0:x})}
+  gerakPeluru(dt);
   if(esT<0){esT=11;if(panas>30){lahir('es');atom.at(-1).umur=6}}
-  for(const a of atom){a.x+=a.vx*dt;a.y+=a.vy*dt;a.p+=dt*4;if(a.umur)a.umur-=dt}
+  for(const a of atom){if(a.e=='rad'){a.y+=dt*lm*lantai()/[12,11,9][tier()];a.x=a.x0+Math.sin(a.y/30)*R*.7;if(a.y>lantai()-R*.4){a.umur=0;serang(a)}}a.x+=a.vx*dt*lm;a.y+=a.vy*dt*lm;a.p+=dt*4;if(a.umur>0)a.umur-=dt}
   atom=atom.filter(a=>!('umur'in a)||a.umur>0);
-  for(let i=0;i<atom.length;i++)for(let j=0;j<i;j++){const a=atom[i],b=atom[j],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,o=2.1*R-l;if(o>0){const nx=dx/l,ny=dy/l,k=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;a.x-=nx*o/2;a.y-=ny*o/2;b.x+=nx*o/2;b.y+=ny*o/2;if(k>0){a.vx-=k*nx;a.vy-=k*ny;b.vx+=k*nx;b.vy+=k*ny}}}
+  for(let i=0;i<atom.length;i++)for(let j=0;j<i;j++){const a=atom[i],b=atom[j],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,o=a.e=='rad'||b.e=='rad'?0:2.1*R-l;if(o>0){const nx=dx/l,ny=dy/l,k=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;a.x-=nx*o/2;a.y-=ny*o/2;b.x+=nx*o/2;b.y+=ny*o/2;if(k>0){a.vx-=k*nx;a.vy-=k*ny;b.vx+=k*nx;b.vy+=k*ny}}}
   if(panas>=100){panas=100;kalah()}else if(mood!='senang')ganti(panas>68?'panik':'biasa');
   hud();
  }
- for(const a of atom){a.u+=dt;const q=R*1.1;if(a.x<q){a.x=q;a.vx=Math.abs(a.vx)}if(a.x>W-q){a.x=W-q;a.vx=-Math.abs(a.vx)}if(a.y<q){a.y=q;a.vy=Math.abs(a.vy)}if(a.y>H-q){a.y=H-q;a.vy=-Math.abs(a.vy)}}
+ for(const a of atom){a.u+=dt;const q=R*1.1;if(a.x<q){a.x=q;a.vx=Math.abs(a.vx)}if(a.x>W-q){a.x=W-q;a.vx=-Math.abs(a.vx)}if(a.y<q){a.y=q;a.vy=Math.abs(a.vy)}if(a.y>lantai()-q&&a.e!='rad'){a.y=lantai()-q;a.vy=-Math.abs(a.vy)}}
  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d6f5f1');g.addColorStop(1,panas>68?'#ffb28f':'#86d3da');cx.save();cx.fillStyle=g;cx.fillRect(0,0,W,H);
  if(goyang>0){goyang-=dt;if(!pelan)cx.translate(Math.sin(w/18)*6*goyang*4,0)}
  cx.fillStyle='#ffffff80';for(const b of gelembung){if(main&&!pelan){b.y-=dt*.04*(1+panas/25);if(b.y<-.05)b.y=1.05}cx.beginPath();cx.arc(b.x*W,b.y*H,b.r,0,7);cx.fill()}
- atom.forEach(lukis);
+ if(efek.lambat>0){cx.fillStyle='#ffffff73';cx.fillRect(0,0,W,H)}
+ atom.forEach(lukis);lukisMeriam();
  serpih=serpih.filter(s=>(s.u-=dt)>0);for(const s of serpih){s.x+=s.vx*dt;s.y+=s.vy*dt;cx.fillStyle=s.w;cx.beginPath();cx.arc(s.x,s.y,7*s.u/.5,0,7);cx.fill()}
  cx.fillStyle='#ffffff59';cx.beginPath();cx.roundRect(14,16,12,H*.45,6);cx.fill();cx.restore();
  requestAnimationFrame(detak);
 }
 const pecah=(a,w)=>{for(let i=0;i<12;i++){const q=i*.524;serpih.push({x:a.x,y:a.y,vx:Math.cos(q)*130,vy:Math.sin(q)*130,u:.5,w})}};
+const pangkal=()=>[W/2,H-10];
+function tembak(t){
+ if(!main||isiUlang>0)return;isiUlang=.2;let j='gelembung';
+ if(!t&&efek.roket>0){t=atom.find(a=>a.e==M[lv].a[aktif()]?.[0]);efek.roket--;j='roket'}
+ const[x,y]=pangkal();if(t)sudut=Math.atan2(t.x-x,y-t.y);
+ const c=Math.sin(sudut),d=-Math.cos(sudut),l=R*1.7;peluru.push({x:x+c*l,y:y+d*l,vx:c*780,vy:d*780,t,j,pantul:2});nada(620,.1,'square',220)}
+const gerakPeluru=dt=>{for(const b of[...peluru])if(main&&peluru.includes(b))gerakSatu(b,dt)};
+function gerakSatu(b,dt){
+ const buang=()=>{peluru=peluru.filter(x=>x!=b)};
+ if(b.t){if(!atom.includes(b.t)){buang();return}const l=Math.hypot(b.t.x-b.x,b.t.y-b.y)||1;b.vx=(b.t.x-b.x)/l*780;b.vy=(b.t.y-b.y)/l*780}
+ b.x+=b.vx*dt;b.y+=b.vy*dt;
+ if(b.x<8||b.x>W-8){b.vx=b.x<8?Math.abs(b.vx):-Math.abs(b.vx);b.pantul--}
+ if(b.y<8){b.vy=Math.abs(b.vy);b.pantul--}
+ if(b.pantul<0||b.y>H){buang();return}
+ const k=b.t?(Math.hypot(b.t.x-b.x,b.t.y-b.y)<R+8?b.t:null):atom.find(a=>Math.hypot(a.x-b.x,a.y-b.y)<R+8);
+ if(k){buang();ambil(k)}
+}
+// true bila perisai menangkal
+const tangkis=()=>{if(!(efek.perisai>0))return false;efek.perisai--;$('pesan').textContent=`Ditangkal antiseptik! Sisa ${efek.perisai}.`;nada(900,.15,'sine',700);return true};
+function serang(a){pecah(a,'#ff9d00');if(tangkis())return;panas=Math.min(100,panas+16);kombo=1;goyang=.25;nada(120,.35,'sawtooth',45);$('pesan').textContent='Radikal bebas menabrak meriam! Tembak sebelum sampai ke bawah.'}
+function lukisMeriam(){
+ const[x,y]=pangkal();
+ cx.strokeStyle='#3a235066';cx.lineWidth=3;cx.setLineDash([3,10]);cx.lineCap='round';cx.beginPath();cx.moveTo(x+Math.sin(sudut)*R*2,y-Math.cos(sudut)*R*2);cx.lineTo(x+Math.sin(sudut)*R*6,y-Math.cos(sudut)*R*6);cx.stroke();cx.setLineDash([]);
+ for(const b of peluru){cx.save();cx.translate(b.x,b.y);cx.lineWidth=3;cx.strokeStyle='#3a2350';if(b.j=='roket'){cx.rotate(Math.atan2(b.vx,-b.vy));cx.fillStyle='#ffc933';cx.beginPath();cx.moveTo(-6,10);cx.lineTo(0,26);cx.lineTo(6,10);cx.fill();cx.fillStyle='#e3342f';cx.beginPath();cx.moveTo(0,-16);cx.quadraticCurveTo(11,0,7,12);cx.lineTo(-7,12);cx.quadraticCurveTo(-11,0,0,-16);cx.fill();cx.stroke()}else{cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,9,0,7);cx.fill();cx.stroke()}cx.restore()}
+ cx.save();cx.translate(x,y);cx.strokeStyle='#3a2350';cx.lineWidth=3;
+ cx.save();cx.rotate(sudut);cx.fillStyle=efek.roket>0?'#ff7a1a':'#fff8e3';cx.beginPath();cx.roundRect(-R*.36,-R*1.7,R*.72,R*1.6,5);cx.fill();cx.stroke();cx.fillStyle='#e3342f';cx.beginPath();cx.roundRect(-R*.5,-R*1.8,R,R*.38,5);cx.fill();cx.stroke();cx.restore();
+ cx.fillStyle='#ff7d5c';cx.beginPath();cx.arc(0,4,R*.85,Math.PI,0);cx.lineTo(R*1.2,14);cx.lineTo(-R*1.2,14);cx.closePath();cx.fill();cx.stroke();
+ if(efek.perisai>0){cx.strokeStyle='#8a4fd0';cx.lineWidth=2+efek.perisai*2;cx.beginPath();cx.arc(0,0,R*2.1,Math.PI*1.08,-Math.PI*.08);cx.stroke()}
+ cx.restore()}
+function sabuk(){$('sabuk').innerHTML=X.map((r,i)=>{const n=data.ramuan[r.id]||0;return`<button id="r-${r.id}" ${n?'':'disabled'} title="${r.n}: ${r.e}" aria-label="${r.n}, ${n} botol. ${r.e}">${botol(r.w)}${n}</button>`}).join('');X.forEach((r,i)=>$('r-'+r.id).onclick=()=>minum(i))}
+function minum(i){const r=X[i];if(!main||!data.ramuan[r.id])return;data.ramuan[r.id]--;simpan();sabuk();cv.focus();
+ if(r.id=='roket')efek.roket=5;if(r.id=='asap')efek.lambat=10;if(r.id=='perisai')efek.perisai=3;if(r.id=='dingin')panas=Math.max(0,panas-50);
+ if(r.id=='soda'){const e=M[lv].a[aktif()][0];efek.bersih=6;atom=atom.filter(a=>a.e==e||a.e=='es'||(pecah(a,'#fff'),false))}
+ $('pesan').textContent=`${r.n}: ${r.e}.`;nada(400,.4,'sine',1100);hud()}
 let tMood;const sebentar=m=>{ganti(m);clearTimeout(tMood);tMood=setTimeout(()=>{if(main)ganti('biasa')},700)};
 function ambil(a){
  if(!main)return;const m=M[lv],ak=aktif();if(ak===undefined)return;
  if(a.e=='es'){atom=atom.filter(x=>x!=a);panas=Math.max(0,panas-22);pecah(a,'#fff');nada(1200,.25,'sine',500);$('pesan').textContent='Segar! Suhu lab turun.';return hud()}
+ if(a.e=='rad'){atom=atom.filter(x=>x!=a);skor+=150;pecah(a,'#ff9d00');nada(260,.2,'square',90);$('pesan').textContent='Kena! Radikal bebas hancur, +150.';return hud()}
  if(a.e==m.a[ak][0]){
-  isi[ak]=1;atom=atom.filter(x=>x!=a);skor+=100*kombo;kombo=Math.min(5,kombo+1);panas=Math.max(0,panas-4);pecah(a,U[a.e].w);nada(330+kombo*90,.14,'triangle',500+kombo*110);sebentar('senang');
+  isi[ak]=1;peluru=[]; // slot berganti, jadi peluru lain tidak ikut dihitung salah
+  atom=atom.filter(x=>x!=a);skor+=100*kombo;kombo=Math.min(5,kombo+1);panas=Math.max(0,panas-4);pecah(a,U[a.e].w);nada(330+kombo*90,.14,'triangle',500+kombo*110);sebentar('senang');
   const habis=aktif()===undefined;gambar($('denah'),m,habis);
   const c=cv.getBoundingClientRect(),t=$('denah').querySelector(`[data-i="${ak}"]`).getBoundingClientRect(),d=document.createElement('div');
   if(!pelan){d.className='terbang';d.style.background=U[a.e].w;document.body.append(d);d.animate([{transform:`translate(${c.left+a.x}px,${c.top+a.y}px)`},{transform:`translate(${t.left+t.width/2}px,${t.top+t.height/2}px)`}],{duration:260,easing:'ease-in',fill:'both'}).onfinish=()=>d.remove()}
   if(habis){main=false;skor+=Math.round(100-panas)*5;hud();setTimeout(menang,650)}else isiTabung();
  }else{
-  salah++;kombo=1;panas=Math.min(100,panas+(a.e=='rad'?20:13));goyang=.25;nada(180,.25,'sawtooth',70);
-  const n=hitung(m,ak);$('pesan').textContent=a.e=='rad'?'Aduh, itu radikal bebas! Hindari yang berduri.':lv<5?`Itu ${U[a.e].n}. Slot menyala butuh ${m.a[ak][0]}.`:`${U[a.e].n} punya ${U[a.e].v} ikatan. Slot menyala punya ${n} garis.`;
+  if(tangkis())return;
+  salah++;kombo=1;panas=Math.min(100,panas+13);goyang=.25;nada(180,.25,'sawtooth',70);
+  const n=hitung(m,ak);$('pesan').textContent=lv<5?`Itu ${U[a.e].n}. Slot menyala butuh ${m.a[ak][0]}.`:`${U[a.e].n} punya ${U[a.e].v} ikatan. Slot menyala punya ${n} garis.`;
  }
  hud();
 }
-cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let t,d=R*1.45;for(const a of atom){const l=Math.hypot(a.x-x,a.y-y);if(l<d){d=l;t=a}}if(t)ambil(t)});
-addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('dlg').open)return;const k=e.key.toUpperCase();if(k=='P')return jeda();const t=atom.find(a=>a.e==(k=='L'?'Cl':k));if(t&&U[t.e])ambil(t)});
+const bidik=e=>{const b=cv.getBoundingClientRect(),[x,y]=pangkal();sudut=Math.max(-1.45,Math.min(1.45,Math.atan2(e.clientX-b.left-x,Math.max(1,y-(e.clientY-b.top)))))};
+cv.addEventListener('pointermove',bidik);cv.addEventListener('pointerdown',e=>{bidik(e);tembak()});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;const k=e.key.toUpperCase();
+ if(k=='ARROWLEFT'||k=='ARROWRIGHT'){sudut=Math.max(-1.45,Math.min(1.45,sudut+(k=='ARROWLEFT'?-.07:.07)));return e.preventDefault()}
+ if(e.repeat)return;if(k==' '){if(document.activeElement.tagName!='BUTTON'){e.preventDefault();tembak()}return}
+ if(k=='P')return jeda();if(k>='1'&&k<='5')return minum(k-1);
+ const t=atom.find(a=>a.e==({L:'Cl',R:'rad'}[k]||k));if(t&&k!='ES')tembak(t)});
 
 // Layar
 const dlg=$('dlg');dlg.addEventListener('cancel',e=>e.preventDefault());
 function layar(html,kls,aksi){main=false;dlg.className=kls||'';dlg.innerHTML=html;for(const[id,f]of Object.entries(aksi))$(id).onclick=f;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelector('h2').tabIndex=-1;dlg.querySelector('h2').focus()}
-const lanjut=()=>{dlg.close();lalu=performance.now();main=true};
-function mulai(i,s=0){lv=i;isi=[];kombo=1;salah=0;skor=skorAwal=s;panas=8;esT=7;atom=[];serpih=[];mood='';ganti('biasa');
+const lanjut=()=>{dlg.close();sabuk();cv.focus();lalu=performance.now();main=true};
+function mulai(i,s=0){lv=i;isi=[];kombo=1;salah=0;skor=skorAwal=s;panas=8;esT=7;radT=3;peluru=[];efek={};sudut=0;atom=[];serpih=[];mood='';ganti('biasa');
  const m=M[lv];urut=m.a.map((_,i)=>i);if(lv>4)urut.sort(()=>Math.random()-.5);
  $('judul').textContent=`${lv+1}. ${m.n}`;
- const tip=lv==0?'Slot yang menyala butuh H. Ketuk atom H di tabung! ':lv==5?'Simbolnya disembunyikan! Hitung garis di slot menyala, lalu cari atom dengan ikatan sebanyak itu. ':lv==10?'Awas radikal bebas berduri, jangan disentuh! ':'';
- $('pesan').textContent=tip||m.k;gambar($('denah'),m);kunci();hud();if(dlg.open)dlg.close();ukur();isiTabung();lalu=performance.now();main=true}
+ const tip=lv==0?'Slot yang menyala butuh H. Bidik atom H di tabung lalu ketuk untuk menembak! ':lv==2?'Awas, radikal bebas berduri turun! Tembak sebelum menabrak meriam. ':lv==5?'Simbolnya disembunyikan! Hitung garis di slot menyala, lalu cari atom dengan ikatan sebanyak itu. ':lv==10?'Radikal bebas makin sering menyerang. Siapkan ramuan! ':'';
+ $('pesan').textContent=tip||m.k;gambar($('denah'),m);kunci();hud();if(dlg.open)dlg.close();ukur();isiTabung();sabuk();cv.focus();lalu=performance.now();main=true}
 function menang(){
- const m=M[lv],b=salah==0?3:salah<3?2:1;data.bintang[lv]=Math.max(b,data.bintang[lv]||0);data.rekor=Math.max(data.rekor,skor);simpan();[523,659,784].forEach((f,i)=>setTimeout(()=>nada(f,.2),i*110));
+ const m=M[lv],b=salah==0?3:salah<3?2:1;data.bintang[lv]=Math.max(b,data.bintang[lv]||0);data.rekor=Math.max(data.rekor,skor);const dapat=b==3?2:1;data.stok[lv]=(data.stok[lv]||0)+dapat;simpan();[523,659,784].forEach((f,i)=>setTimeout(()=>nada(f,.2),i*110));
  const akhir=lv==M.length-1;
- layar(`<h2>${akhir?'Semua molekul terakit!':m.n+' jadi!'}</h2>${bintang(b)}<svg id="hasil" role="img"></svg><p><b>${m.n}, ${rumus(m.f)}.</b> ${m.s}</p><p>Skor <b>${skor.toLocaleString('id-ID')}</b>, rekor <b>${data.rekor.toLocaleString('id-ID')}</b></p><div class="aksi"><button id="a1">${akhir?'Buka buku lab':'Molekul berikutnya'}</button><button class="dua" id="a2">Ulangi</button></div>`,'',{a1:()=>akhir?buku(judul):mulai(lv+1,skor),a2:()=>mulai(lv,skorAwal)});
- gambar($('hasil'),m,true)}
+ const tampil=()=>{layar(`<h2>${akhir?'Semua molekul terakit!':m.n+' jadi!'}</h2>${bintang(b)}<svg id="hasil" role="img"></svg><p><b>${m.n}, ${rumus(m.f)}.</b> ${m.s}</p><p>Skor <b>${skor.toLocaleString('id-ID')}</b>, rekor <b>${data.rekor.toLocaleString('id-ID')}</b>. Bahan ramuan: <b>+${dapat} ${m.n}</b></p><div class="aksi"><button id="a1">${akhir?'Buka buku lab':'Molekul berikutnya'}</button><button class="dua" id="a3">Meja ramuan</button><button class="dua" id="a2">Ulangi</button></div>`,'',{a1:()=>akhir?buku(judul):mulai(lv+1,skor),a2:()=>mulai(lv,skorAwal),a3:()=>meja(tampil)});
+ gambar($('hasil'),m,true)};tampil()}
 function kalah(){main=false;ganti('gosong');nada(160,.6,'sawtooth',40);
- layar(`<h2>Duar! Lab kepanasan</h2><div style="width:190px;margin-inline:auto">${cicak('gosong')}</div><p>Atom yang salah membuat suhu naik cepat. Hitung dulu garis ikatannya, dan tangkap kubus es untuk mendinginkan lab.</p><div class="aksi"><button id="a1">Coba lagi</button><button class="dua" id="a2">Ke layar awal</button></div>`,'',{a1:()=>mulai(lv,skorAwal),a2:judul})}
+ layar(`<h2>Duar! Lab kepanasan</h2><div style="width:190px;margin-inline:auto">${cicak('gosong')}</div><p>Atom yang salah membuat suhu naik cepat. Hitung dulu garis ikatannya, tembak kubus es, dan pakai ramuan saat terdesak.</p><div class="aksi"><button id="a1">Coba lagi</button><button class="dua" id="a2">Ke layar awal</button></div>`,'',{a1:()=>mulai(lv,skorAwal),a2:judul})}
 function jeda(){if(!main)return;layar('<h2>Istirahat dulu</h2><p>Suhu lab berhenti naik selama jeda.</p><div class="aksi"><button id="a1">Lanjut main</button><button class="dua" id="a2">Ke layar awal</button></div>','',{a1:lanjut,a2:judul})}
 function buku(kembali){
  const j=Object.keys(data.bintang).length,n=berikut();
  layar(`<h2>Buku lab</h2><p>${j} dari ${M.length} molekul ditemukan. Pilih satu untuk memainkannya.</p><div id="buku">${M.map((m,i)=>{const s=data.bintang[i];return`<button data-m="${i}" ${s||i==n?'':'disabled'}><strong>${s?rumus(m.f):'?'}</strong>${s?m.n:i==n?'Mainkan sekarang':'Belum terbuka'}${s?bintang(s):''}</button>`}).join('')}</div><div class="aksi"><button class="dua" id="a1">Kembali</button></div>`,'lebar',{a1:kembali});
  $('buku').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled)mulai(+b.dataset.m)}}
+function meja(kembali){
+ let pot=[],kabar='Pilih dua bahan, lalu aduk. Campuran yang gagal tidak menghabiskan bahan.',warna='#7fcf5a';
+ layar(`<h2>Meja ramuan</h2><div id="meja"><svg id="kuali" viewBox="0 0 320 250" aria-hidden="true"></svg><div><p id="kabar" aria-live="polite"></p><div id="bahan"></div><button id="aduk">Aduk ramuan</button></div></div><div id="resep"></div><p>Ini resep khusus game. Jangan mencampur bahan kimia di rumah.</p><div class="aksi"><button class="dua" id="a1">Kembali</button></div>`,'lebar',{a1:kembali,aduk:()=>{
+  const r=X.find(r=>r.b.every(i=>pot.includes(i)));
+  if(r){for(const i of r.b)data.stok[i]--;data.ramuan[r.id]=(data.ramuan[r.id]||0)+1;data.resep[r.id]=1;simpan();warna=r.w;kabar=`${r.n} jadi! ${r.s}`;[392,523,784].forEach((f,i)=>setTimeout(()=>nada(f,.25,'sine'),i*120))}
+  else{warna='#8a6a4a';kabar='Blup... cuma jadi lumpur cokelat. Baca petunjuk resep di bawah.';nada(140,.4,'sine',60)}
+  pot=[];isiMeja()}});
+ function isiMeja(){
+  const fokus=document.activeElement?.dataset?.b,ada=M.map((_,i)=>i).filter(i=>data.stok[i]>0);
+  $('kabar').textContent=ada.length?kabar:'Belum ada bahan. Selesaikan molekul untuk mendapatkannya, 2 botol kalau dapat 3 bintang.';
+  $('bahan').innerHTML=ada.map(i=>`<button data-b="${i}" aria-pressed="${pot.includes(i)}" aria-label="${M[i].n}, ${data.stok[i]} botol">${rumus(M[i].f)} ×${data.stok[i]}</button>`).join('');
+  if(fokus)$('bahan').querySelector(`[data-b="${fokus}"]`)?.focus();
+  $('aduk').disabled=pot.length<2;
+  $('kuali').innerHTML=`<path d="M92 226l-16 20M228 226l16 20" stroke="#3a2350" stroke-width="14" stroke-linecap="round"/><path d="M130 246q-14-20 6-36 2 14 12 10 0-18 16-26 0 18 14 22 8-4 8-12 16 20 2 42z" fill="#ff7a1a"/><path d="M52 106q-28 124 108 124t108-124z" fill="#3a2350"/><path d="M226 120q10 82-60 106 98-6 90-106z" fill="#22122f"/><path d="M76 130q-4 40 18 62" fill="none" stroke="#7a5c96" stroke-width="8" stroke-linecap="round"/><ellipse cx="160" cy="104" rx="118" ry="27" fill="#573a73"/><ellipse cx="160" cy="104" rx="100" ry="19" fill="${warna}"/><circle cx="118" cy="98" r="11" fill="${warna}" stroke="#fff" stroke-width="3"/><circle cx="196" cy="104" r="8" fill="${warna}" stroke="#fff" stroke-width="3"/><circle cx="160" cy="92" r="6" fill="#fff" opacity=".8"/>${[0,1].map(i=>{const x=104+i*112,b=pot[i];return`<circle cx="${x}" cy="42" r="37" fill="${b===undefined?'#fff8e3':'#fff'}" stroke="#3a2350" stroke-width="4" ${b===undefined?'stroke-dasharray="9 8"':''}/><text x="${x}" y="49" text-anchor="middle" font-size="${b===undefined?26:Math.min(24,92/M[b].f.length)}" font-weight="800" fill="#3a2350">${b===undefined?'?':rumus(M[b].f)}</text>`}).join('')}`;
+  $('resep').innerHTML=X.map(r=>`<div>${botol(r.w)}<strong>${r.n} ×${data.ramuan[r.id]||0}</strong>${r.e}.<br><b>${data.resep[r.id]?r.b.map(i=>rumus(M[i].f)).join(' + '):r.c}</b></div>`).join('')}
+ $('bahan').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=+b.dataset.b;pot=pot.includes(i)?pot.filter(x=>x!=i):[...pot.slice(-1),i];nada(300+pot.length*120,.1);isiMeja()};
+ isiMeja()}
 function judul(){const n=berikut(),ada=Object.keys(data.bintang).length;
- layar(`<div><section><h2>Lab Cicak</h2><p>Prof. Cicak mau merakit 15 molekul. Tangkap atom yang tepat sebelum labnya kepanasan!</p><div class="aksi"><button id="a1">${ada&&n?'Lanjut ke molekul '+(n+1):'Mulai meracik'}</button><button class="dua" id="a2">Buku lab</button></div></section>${cicak('biasa')}</div>`,'poster',{a1:()=>mulai(n),a2:()=>buku(judul)})}
-$('bJeda').onclick=jeda;$('bBuku').onclick=()=>{if(main)buku(lanjut)};
-$('bSuara').onclick=e=>{suara=!suara;e.target.textContent='Suara: '+(suara?'nyala':'mati');e.target.setAttribute('aria-pressed',suara)};
+ layar(`<div><section><h2>Lab Cicak</h2><p>Prof. Cicak mau merakit 15 molekul. Tembak atom yang tepat, halau radikal bebas, dan racik ramuan sebelum labnya kepanasan!</p><div class="aksi"><button id="a1">${ada&&n?'Lanjut ke molekul '+(n+1):'Mulai meracik'}</button><button class="dua" id="a3">Meja ramuan</button><button class="dua" id="a2">Buku lab</button></div></section>${cicak('biasa')}</div>`,'poster',{a1:()=>mulai(n),a2:()=>buku(judul),a3:()=>meja(judul)})}
+$('bJeda').onclick=jeda;$('bRamuan').onclick=()=>{if(main)meja(lanjut)};$('bBuku').onclick=()=>{if(main)buku(lanjut)};
+$('bSuara').onclick=e=>{suara=!suara;e.target.textContent=suara?'Suara':'Bisu'};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)jeda()});
 const boot=d=>{mulai(d?.lv??berikut(),d?.skor||0);if(d?.mulai)jeda();else judul();requestAnimationFrame(detak)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv,skor:skorAwal,mulai:!dlg.classList.contains('poster')}));

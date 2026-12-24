@@ -82,4 +82,4 @@ Semua request `POST/PATCH` wajib `Content-Type: application/json` (perlindungan 
 
 ## Game sains: Lab Cicak
 
-Game edukasi kimia yang berdiri sendiri, terpisah dari MainBareng. Buka `game-sains/index.html` langsung di browser, tanpa instalasi.
+Game edukasi kimia yang berdiri sendiri, terpisah dari MainBareng. Buka `game-sains/index.html` langsung di browser, tanpa instalasi. Tembak atom untuk merakit molekul, halau radikal bebas, lalu campur molekul di meja ramuan.

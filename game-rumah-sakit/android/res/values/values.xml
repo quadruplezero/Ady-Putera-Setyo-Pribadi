@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Rumah Sakit Cicak</string>
+  <color name="latar">#ffa9bb</color>
+  <style name="Game" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/latar</item>
+    <item name="android:statusBarColor">@color/latar</item>
+    <item name="android:navigationBarColor">#3a2350</item>
+  </style>
+</resources>

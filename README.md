@@ -105,3 +105,11 @@ Aplikasi Android (layar mendatar, offline, tanpa izin) dirakit dengan skrip yang
 ```bash
 KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh game-petualangan petualangan-cicak
 ```
+
+## Mainan dokter: Rumah Sakit Cicak
+
+`game-rumah-sakit/index.html` adalah mainan mandiri untuk anak. Pilih pasien, pilih satu dari 9 penyakit, lalu rawat dengan alat dokter dan kumpulkan stikernya. Buka langsung di browser.
+
+```bash
+KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh game-rumah-sakit rumah-sakit-cicak
+```

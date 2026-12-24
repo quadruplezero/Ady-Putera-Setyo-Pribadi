@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Rumah Sakit Cicak</title>
+<meta name="claude:search" content="Rumah Sakit Cicak adalah mainan dokter-dokteran berbahasa Indonesia untuk anak. Pilih pasien hewan dan pilih mau sakit apa: demam, pilek, sakit gigi, lutut lecet, tangan patah, kaki patah, sakit perut, mata kelilipan, atau digigit nyamuk. Rawat dengan alat dokter dan kumpulkan stiker. Bergaya kartun datar warna merah muda dan hijau. Game anak, simulasi dokter, rumah sakit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ungu:#3a2350;--krem:#fff8e3;--hijau:#12805c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#ffc4d0;color:var(--ungu);font:500 17px/1.35 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+button{font:700 17px/1.2 "Baloo 2","Trebuchet MS",sans-serif;color:var(--ungu);background:#fff;border:0;border-radius:16px;min-height:44px;padding:8px 16px;box-shadow:0 4px 0 #cbb9d6;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:none}
+button.utama{background:var(--hijau);color:#fff;box-shadow:0 4px 0 #0a5a40}
+:focus-visible{outline:3px solid #1479d1;outline-offset:2px}
+main{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:12px;gap:8px;max-width:100%}
+#ruang{width:100%;height:100%;overflow:visible;touch-action:none;grid-row:2}
+header,#pilih,#baki{position:relative;z-index:1}
+header{display:flex;gap:10px;align-items:center;justify-self:center;width:100%;max-width:760px}
+header>svg{width:64px;flex:none}
+#kata{flex:1;background:var(--ungu);color:#fff;border-radius:18px 18px 18px 4px;padding:9px 15px;font-weight:700;min-height:62px;display:flex;align-items:center}
+h1{font-size:38px;line-height:.95;font-weight:800}
+#pilih,#baki{background:var(--krem);border-radius:24px;padding:12px 14px 16px;box-shadow:0 6px 0 var(--ungu);justify-self:center;width:100%;max-width:640px}
+h2{font-size:18px;font-weight:800;margin-bottom:6px}
+.kisi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kisi button{padding:6px 2px;font-size:14px;line-height:1.05;display:grid;justify-items:center;align-content:center;gap:3px;position:relative}
+.kisi svg{width:38px;height:38px}#psn button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px}#psn svg{width:34px;height:34px}
+.kisi button[aria-pressed=true]{background:var(--ungu);color:#fff;box-shadow:0 4px 0 #1d1029}
+#skt{grid-template-columns:repeat(3,minmax(0,1fr))}#skt button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px}#skt button>svg:first-child{flex:none;width:32px;height:32px}.kisi .cap{position:absolute;top:-5px;right:-4px;width:24px;height:24px}
+.aksi{display:flex;gap:10px;flex-wrap:wrap}.aksi .utama{flex:1}
+.kecil{font-size:14px;line-height:1.25;margin-top:10px}
+#alat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#alat button{padding:6px 2px;font-size:13px;line-height:1.05;display:grid;justify-items:center;align-content:start;gap:2px;touch-action:none}
+#alat svg{width:48px;height:48px}#alat button.pegang{background:#ffc933;box-shadow:0 4px 0 #c08a00}
+#alat button.bantu{animation:bantu .7s infinite alternate}#alat button.salah{animation:goyang .3s}
+@keyframes bantu{to{background:#ffe48a;transform:translateY(-6px)}}@keyframes goyang{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#bawahan{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+#maju{display:flex;gap:4px}#maju svg{width:28px;height:28px}
+#hantu{position:fixed;z-index:3;width:84px;height:84px;margin:-62px 0 0 -42px;pointer-events:none;left:0;top:0;filter:drop-shadow(0 4px 0 #3a235055)}
+dialog{border:0;border-radius:28px;background:var(--krem);color:var(--ungu);padding:22px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 8px 0 #22122f;text-align:center;overflow:auto}
+dialog::backdrop{background:#3a235080}dialog h2{font-size:34px;line-height:1;margin:0}dialog h2:focus{outline:0}dialog>*+*{margin-top:12px!important}dialog .stiker{width:130px}
+.cincin{animation:cincin 1s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes cincin{to{transform:scale(1.14)}}
+.goyang{animation:napas 1.6s infinite alternate ease-in-out;transform-origin:200px 340px}@keyframes napas{to{transform:scale(1.012,.985)}}
+.lompat{animation:lompat .45s 5 alternate ease-out}@keyframes lompat{to{transform:translateY(-24px)}}
+@media(min-width:900px){main.pilih{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 460px;padding:24px 4vw;gap:12px 24px}main.pilih header{grid-column:1;justify-self:start;max-width:720px}main.pilih #ruang{grid-row:2;grid-column:1}main.pilih #pilih{grid-column:2;grid-row:1/3;align-self:center;padding:20px}h1{font-size:54px}main.pilih .kisi button{min-height:64px;font-size:15px}main.pilih #psn button{min-height:54px}#kata{font-size:20px}}
+@media(max-height:560px) and (min-width:600px){main,main.pilih{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 330px;padding:10px;gap:6px 12px}main header{grid-column:1}main #ruang{grid-row:2;grid-column:1}main #baki,main.pilih #pilih{grid-column:2;grid-row:1/3;align-self:center;max-height:100%;overflow:auto;padding:10px 12px 14px}#alat{grid-template-columns:repeat(3,minmax(0,1fr))}h1{font-size:28px}#kata{font-size:15px;min-height:50px}.kisi{margin-bottom:8px;gap:7px}main.pilih .kisi button{min-height:44px;font-size:13px}main.pilih .kisi svg{width:28px;height:28px}main.pilih #psn button{min-height:44px;padding:4px}main.pilih #psn button svg{display:none}main #skt button{min-height:44px;padding:2px 4px;gap:4px}main #skt button>svg:first-child{width:24px;height:24px}h2{font-size:15px;margin-bottom:3px}.aksi{gap:7px}.aksi button{font-size:14px;padding:6px 9px;white-space:nowrap}.kecil{font-size:12px;line-height:1.15;margin-top:8px}h1+p{font-size:15px}}
+@media(max-width:480px){#alat{grid-template-columns:repeat(3,minmax(0,1fr))}.kecil{font-size:13px}#psn button{gap:2px;font-size:14px}#psn svg{width:28px}#alat{gap:7px}#alat button{font-size:14px}#alat svg{width:42px;height:42px}.aksi button{padding:8px 12px;white-space:nowrap}}
+@media(max-width:480px) and (max-height:700px){main{padding:8px;gap:4px}h1{font-size:25px}h1+p{display:none}header>svg{width:42px}#kata{font-size:15px;min-height:48px;padding:6px 12px}h2{font-size:15px;margin-bottom:3px}#pilih,#baki{padding:8px 10px 10px}.kisi{gap:6px;margin-bottom:7px}.kisi button{padding:3px 1px;font-size:12px;gap:1px}#skt button{min-height:44px;gap:3px}#skt button>svg:first-child{width:24px;height:24px}#psn svg{display:none}.aksi{gap:6px}.aksi button{font-size:15px;padding:6px 9px}.kecil{margin-top:8px;font-size:12px;line-height:1.15}#bawahan{margin-bottom:5px}#alat svg{width:32px;height:32px}#alat button{padding:3px 2px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#alat button.bantu{background:#ffe48a}}
+</style></head><body>
+<main class="pilih"><header id="atas"></header>
+<svg id="ruang" viewBox="0 0 400 450" role="img" aria-label="Pasien di ranjang rumah sakit"></svg>
+<section id="pilih"><h2>Siapa pasiennya?</h2><div class="kisi" id="psn"></div><h2>Mau sakit apa?</h2><div class="kisi" id="skt"></div><div class="aksi"><button id="bAcak">Acak</button><button id="bSuara"></button><button class="utama" id="bMulai"></button></div><p class="kecil">Ini hanya mainan. Kalau kamu sakit sungguhan, beri tahu orang tua dan periksa ke dokter.</p></section>
+<section id="baki" hidden><div id="bawahan"><div id="maju"></div><button id="bKeluar">Ganti pasien</button></div><div id="alat"></div></section></main>
+<svg id="hantu" viewBox="0 0 64 64" hidden></svg><dialog id="dlg"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),U='#3a2350';
+// Dokter Cicak
+const cicak=m=>{const g=m=='gosong',k=g?'#6d5560':'#ff7d5c',k2=g?'#4d3b45':'#dd5638',jas=g?'#b9b0b5':'#fff';
+return `<svg viewBox="0 0 260 270" aria-hidden="true">
+<path d="M168 225c50 18 76-10 62-38-10-20-38-8-28 8" fill="none" stroke="${k2}" stroke-width="17" stroke-linecap="round"/>
+<path d="M95 235l-14 24M150 235l16 24" stroke="${k2}" stroke-width="18" stroke-linecap="round"/><path d="M62 262h36M148 262h38" stroke="${k}" stroke-width="13" stroke-linecap="round"/>
+<path d="M82 142q42-16 84 0l16 96q-58 18-116 0z" fill="${jas}"/><path d="M142 137l24 5 16 96q-14 5-30 6z" fill="#3a2350" opacity=".13"/>
+<path d="M108 138l16 32 17-32z" fill="${k}"/><path d="M124 170v76" stroke="#3a2350" stroke-width="3"/><circle cx="133" cy="192" r="3.5" fill="#3a2350"/><circle cx="133" cy="214" r="3.5" fill="#3a2350"/>
+<path d="M166 156q38 8 34-34" fill="none" stroke="${jas}" stroke-width="21" stroke-linecap="round"/><path d="M200 116l-12-15M200 116l2-20M200 116l15-12" stroke="${k}" stroke-width="9" stroke-linecap="round"/>
+<path d="M86 156q-36 14-42 40" fill="none" stroke="${jas}" stroke-width="21" stroke-linecap="round"/>
+<path d="M34 166h20v20l19 38q4 10-7 10H22q-11 0-7-10l19-38z" fill="#d8f6f5"/><path d="M27 203h34l12 22q3 9-7 9H22q-10 0-7-9z" fill="${g?'#3a2350':'#e3342f'}"/><path d="M31 166h26" stroke="#3a2350" stroke-width="6" stroke-linecap="round"/><path d="M40 176v14l-10 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="214" r="4" fill="#fff" opacity=".7"/>
+<circle cx="50" cy="197" r="9" fill="${k}"/>
+<path d="M40 88c0-48 38-66 84-66s86 20 86 66c0 38-38 60-86 60S40 126 40 88z" fill="${k}"/>
+<path d="M210 88c0 38-38 60-86 60q-40 0-64-20 90 18 126-74 24 12 24 34z" fill="${k2}" opacity=".5"/>
+<circle cx="116" cy="34" r="6" fill="${k2}"/><circle cx="138" cy="42" r="4" fill="${k2}"/><circle cx="101" cy="44" r="4" fill="${k2}"/>
+<path d="M38 74h174" stroke="#3a2350" stroke-width="11"/><circle cx="84" cy="74" r="35" fill="#3a2350"/><circle cx="166" cy="74" r="35" fill="#3a2350"/><circle cx="84" cy="74" r="27" fill="#fff"/><circle cx="166" cy="74" r="27" fill="#fff"/>
+${g?'<path d="M74 64l20 20m0-20l-20 20M156 64l20 20m0-20l-20 20" stroke="#3a2350" stroke-width="6" stroke-linecap="round"/>':m=='senang'?'<path d="M70 80q14-20 28 0M152 80q14-20 28 0" fill="none" stroke="#3a2350" stroke-width="7" stroke-linecap="round"/>':`<ellipse cx="88" cy="76" rx="${m=='panik'?5:10}" ry="${m=='panik'?7:16}" fill="#3a2350"/><ellipse cx="162" cy="76" rx="${m=='panik'?5:10}" ry="${m=='panik'?7:16}" fill="#3a2350"/><circle cx="92" cy="68" r="4" fill="#fff"/><circle cx="166" cy="68" r="4" fill="#fff"/>`}
+${m=='panik'||g?'<path d="M104 128q10-12 20 0t20 0" fill="none" stroke="#3a2350" stroke-width="5" stroke-linecap="round"/>':'<path d="M98 116q26 24 54 0-6 24-27 24t-27-24z" fill="#3a2350"/><path d="M112 134q13-9 26 0-13 10-26 0z" fill="#ffb3a1"/>'}
+</svg>`};
+// ---- Gambar alat, kotak 64 x 64 ----
+const ga=(d,w=U,l=4)=>`<path d="${d}" fill="none" stroke="${w}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round"/>`,is=(d,f)=>`<path d="${d}" fill="${f}"/>`,bu=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,ko=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const ALAT={
+termometer:['Termometer',`<g transform="rotate(35 32 32)">${ko(25,4,14,44,7,U)}${bu(32,50,11,U)}${ko(28,7,8,40,4,'#fff')}${bu(32,50,7,'#e3342f')}${ko(30,20,4,30,2,'#e3342f')}</g>`],
+kompres:['Kompres hangat',ko(6,20,52,28,8,U)+ko(9,23,46,22,6,'#8fdcf0')+ga('M16 31h32M16 38h22','#fff',3)+ga('M22 14c-4-4 4-5 0-10M32 14c-4-4 4-5 0-10M42 14c-4-4 4-5 0-10','#e8745a',3)],
+minum:['Air hangat',is('M12 14h40l-5 46H17z',U)+is('M16 18h32l-4 38H20z','#fff')+is('M17 28h30l-3 28H20z','#5bb8f0')+ga('M34 26l8-22h8','#e3342f',4)],
+sirup:['Sirup obat',ko(20,4,24,12,4,'#e3342f')+ko(13,15,38,45,9,U)+ko(17,19,30,37,6,'#ff9ab5')+ko(17,30,30,17,2,'#fff')+ga('M32 33v11M26.500 38.500h11','#12805c',4)],
+stetoskop:['Stetoskop',ga('M14 6v14c0 18 24 18 24 0V6',U,5)+ga('M26 34v8c0 16 22 16 22 2v-8','#12805c',5)+bu(48,30,10,U)+bu(48,30,6,'#d6dbe6')],
+kain:['Kain bersih',is('M8 16l24-8 24 8-4 40-20-6-20 6z',U)+is('M12 19l20-7 20 7-3.500 31L32 45l-16.500 5z','#fff')+ga('M20 24l4 16M44 24l-4 16M32 20v18','#b9c6da',3)],
+masker:['Masker',ga('M10 26C-2 22-2 46 12 42M54 26c12-4 12 20-2 16',U,4)+is('M10 20c14-6 30-6 44 0v20c-8 14-36 14-44 0z',U)+is('M14 23c12-5 24-5 36 0v16c-7 10-29 10-36 0z','#8fe0c0')+ga('M20 29h24M20 36h24','#4fb892',3)],
+senter:['Senter',is('M4 14l22 12v12L4 50z','#ffe48a')+is('M24 20h12v24H24z',U)+ko(34,24,28,16,5,'#e3342f')+ko(42,27,8,5,2,'#fff')],
+sikat:['Sikat gigi',`<g transform="rotate(-35 32 32)">${ko(0,34,64,9,4,'#12805c')}${ko(2,20,22,15,3,U)}${[4,9,14,19].map(x=>ko(x,21,3.5,13,1,'#fff')).join('')}</g>`],
+tambal:['Tambal gigi',is('M12 12c8-8 14 0 20 0s12-8 20 0c8 10 0 22-3 32-2 14-10 14-12 0-1-6-9-6-10 0-2 14-10 14-12 0-3-10-11-22-3-32z',U)+is('M15 15c6-6 11 1 17 1s11-7 17-1c6 8-1 18-4 28-1 9-4 9-5 0-2-10-14-10-16 0-1 9-4 9-5 0-3-10-10-20-4-28z','#fff')+ko(22,18,20,12,5,'#ffc933')],
+salep:['Salep',`<g transform="rotate(30 32 32)">${is('M16 8h32l-6 38H22z',U)}${is('M20 12h24l-5 31H25z','#fff')}${ko(24,20,16,10,2,'#12805c')}${ko(23,46,18,12,3,'#e3342f')}</g>`],
+plester:['Plester',`<g transform="rotate(-35 32 32)">${ko(2,20,60,24,12,U)}${ko(5,23,54,18,9,'#f2b98a')}${ko(21,23,22,18,2,'#fff3e2')}${bu(28,29,1.8,'#c98a5a')}${bu(36,29,1.8,'#c98a5a')}${bu(28,36,1.8,'#c98a5a')}${bu(36,36,1.8,'#c98a5a')}</g>`],
+rontgen:['Rontgen',ko(6,6,52,52,8,U)+ko(11,11,42,42,4,'#17407a')+ga('M20 44l24-24','#e8f6ff',7)+[[17,42],[22,47],[42,17],[47,22]].map(q=>bu(...q,5,'#e8f6ff')).join('')],
+gips:['Gips',bu(26,34,23,U)+bu(26,34,19,'#fff')+bu(26,34,12,'#d8e0ec')+bu(26,34,6,U)+is('M26 11h34v14H36z',U)+is('M30 15h26v7H36z','#fff')],
+gendongan:['Gendongan',ga('M14 40L32 6l18 34',U,5)+is('M6 34h52c0 22-14 26-34 26C12 60 6 50 6 34z',U)+is('M11 38h42c-1 14-12 17-28 17-9 0-14-7-14-17z','#ffc933')],
+spidol:['Spidol',`<g transform="rotate(40 32 32)">${ko(23,0,18,38,5,'#8a4fd0')}${ko(23,28,18,8,0,'#fff')}${is('M23 37h18l-6 15h-6z',U)}${is('M29 51h6l-3 9z','#e3342f')}</g>`],
+kaca:['Kaca pembesar',ga('M40 40l17 17',U,9)+bu(26,26,22,U)+bu(26,26,17,'#c9efff')+ga('M16 24c1-6 5-9 10-9','#fff',4)],
+oralit:['Oralit',is('M4 16h26v42H4z',U)+is('M8 20h18v34H8z','#ffb04a')+ko(8,30,18,10,0,'#fff')+is('M32 26h28l-4 34H36z',U)+is('M36 30h20l-3 26H39z','#fff')+is('M37 38h18l-2 18H39z','#ffd48a')],
+bantal:['Bantal hangat',ga('M22 12c-4-3 4-5 0-9M42 12c-4-3 4-5 0-9','#e8745a',3)+is('M8 18c16 5 32 5 48 0 6 14 6 26 0 40-16-5-32-5-48 0-6-14-6-26 0-40z',U)+is('M12 23c14 4 26 4 40 0 4 10 4 19 0 29-14-3-26-3-40 0-4-10-4-19 0-29z','#ff8f7a')+is('M32 46c-14-9-7-17 0-10 7-7 14 1 0 10z','#fff')],
+sabun:['Sabun',ko(6,28,52,28,12,U)+ko(10,32,44,20,9,'#8fe0c0')+ko(18,37,28,9,4,'#c9f5e2')+bu(18,16,9,'#fff')+bu(36,12,6,'#fff')+bu(48,20,5,'#fff')+`<g fill="none" stroke="${U}" stroke-width="2"><circle cx="18" cy="16" r="9"/><circle cx="36" cy="12" r="6"/><circle cx="48" cy="20" r="5"/></g>`],
+tetes:['Tetes mata',ko(22,3,20,16,6,'#e3342f')+is('M18 18h28v20l-10 8v8h-8v-8l-10-8z',U)+is('M22 22h20v14l-9 7h-2l-9-7z','#bfe9ff')+is('M32 54c5 6 0 9 0 9s-5-3 0-9z','#2f8fe0')],
+kacamata:['Kacamata',ga('M4 26l6-4M60 26l-6-4M26 30c4-4 8-4 12 0',U,5)+ko(5,22,24,20,9,U)+ko(35,22,24,20,9,U)+ga('M12 34l6-6M42 34l6-6','#8a6fb0',4)],
+losion:['Losion antinyamuk',ko(25,2,14,12,3,'#12805c')+ko(14,14,36,46,10,U)+ko(18,18,28,38,7,'#ffe48a')+ga('M24 37c6-8 10-8 16 0M32 32v14',U,3)+ga('M22 47L42 27','#e3342f',4)]};
+ALAT.tongkat=['Tongkat',ga('M20 8h24M24 8l4 26v24M40 8l-4 26M28 34h8M26 21h12',U,8)+ga('M20 8h24','#e3342f',4)+ga('M24 10l5 24v20M40 10l-5 24h-6M27 21h10','#ffc933',3.500)];
+const IKON={
+kaki:is('M16 2h22v32l18 8c6 3 5 18-2 18H16z',U)+is('M20 6h14v31l19 9c3 2 2 10-1 10H20z','#fff')+ga('M20 16h14M20 26h14M21 37l13 1M32 54l6-13','#b9c6da',3)+is('M44 43l9 4c3 2 2 9-1 9h-9z','#ff9f45')+ga('M46 12l8-5M46 22h9','#e3342f',4),
+gigi:is('M12 8c8-6 14 2 20 2s12-8 20-2c9 9 1 24-2 34-2 20-10 20-12 2-1-7-11-7-12 0-2 18-10 18-12-2C11 32 3 17 12 8z',U)+is('M15 12c6-4 11 2 17 2s11-6 17-2c6 7 0 19-3 30-1 11-4 11-5 1-2-12-16-12-18 0-1 10-4 10-5-1-3-11-9-23-3-30z','#fff')+bu(40,22,6,'#5a3a2a'),
+tulang:`<g transform="rotate(-40 32 32)">${ga('M12 32h16M36 32h16',U,17)}${[[8,25],[8,39],[56,25],[56,39]].map(q=>bu(...q,9,U)).join('')}${ga('M12 32h14M38 32h14','#fff',10)}${[[8,25],[8,39],[56,25],[56,39]].map(q=>bu(...q,5.5,'#fff')).join('')}</g>`+ga('M32 6l4 8M46 50l8 4','#e3342f',4),
+perut:ko(8,8,48,48,20,U)+ko(12,12,40,40,17,'#ffd0a8')+ga('M24 34c0-12 18-12 18 0 0 9-12 8-12 1 0-4 6-4 6 0','#e3342f',4),
+mata:is('M2 32c14-26 46-26 60 0-14 26-46 26-60 0z',U)+is('M8 32c12-19 36-19 48 0-12 19-36 19-48 0z','#fff')+bu(32,32,12,'#12805c')+bu(32,32,6,U)+is('M50 44c8 10 0 16 0 16s-8-6 0-16z','#2f8fe0'),
+nyamuk:is('M26 28C10 26 6 4 16 4s14 12 10 24zm8 0C30 12 38 2 46 6s2 20-12 22z','#cfeaf6')+`<path d="M26 28C10 26 6 4 16 4s14 12 10 24zm8 0C30 12 38 2 46 6s2 20-12 22z" fill="none" stroke="${U}" stroke-width="2"/>`+`<ellipse cx="26" cy="36" rx="19" ry="8" fill="${U}"/>`+bu(48,35,8,U)+bu(50,33,2.5,'#fff')+ga('M52 40l10 14M18 42l-6 14M28 43v15M36 42l6 13',U,3),
+centang:bu(32,32,30,'#fff')+bu(32,32,26,'#12805c')+ga('M19 33l9 9 17-19','#fff',7)};
+const svg=(i,k='')=>`<svg viewBox="0 0 64 64" aria-hidden="true" ${k}>${IKON[i]||ALAT[i][1]}</svg>`;
+
+// ---- Pasien ----
+const HEWAN={
+kucing:{n:'Oyen',w:'#ff9f45',g:'#e07f25',m:'#ffe6c9'},kelinci:{n:'Lili',w:'#f7f3fb',g:'#d9cfe6',m:'#ffffff'},beruang:{n:'Bimo',w:'#a86b43',g:'#8a5230',m:'#f0cfa6'},monyet:{n:'Moki',w:'#8a5a3c',g:'#6f452c',m:'#f7cfa0'}};
+const telinga={
+kucing:h=>is('M112 100L118 34l52 34zM288 100l-6-66-52 34z',h.w)+is('M124 84l3-30 26 18zM276 84l-3-30-26 18z','#ffb3c0'),
+kelinci:h=>`<ellipse cx="160" cy="32" rx="22" ry="62" fill="${h.w}" transform="rotate(-8 160 40)"/><ellipse cx="240" cy="32" rx="22" ry="62" fill="${h.w}" transform="rotate(8 240 40)"/><ellipse cx="160" cy="34" rx="10" ry="44" fill="#ffb3c0" transform="rotate(-8 160 40)"/><ellipse cx="240" cy="34" rx="10" ry="44" fill="#ffb3c0" transform="rotate(8 240 40)"/>`,
+beruang:h=>bu(126,76,30,h.w)+bu(274,76,30,h.w)+bu(126,76,16,h.m)+bu(274,76,16,h.m),
+monyet:h=>bu(106,140,30,h.w)+bu(294,140,30,h.w)+bu(106,140,18,h.m)+bu(294,140,18,h.m)};
+const muka={
+kucing:h=>ga('M200 62v24M178 66l4 18M222 66l-4 18',h.g,8)+ga('M118 158l26 4M118 176l27-4M282 158l-26 4M282 176l-27-4',U,3),
+kelinci:()=>'',beruang:()=>'',
+monyet:h=>`<path d="M200 98c-16-24-68-16-64 34 2 24 18 32 18 42 0 26 24 42 46 42s46-16 46-42c0-10 16-18 18-42 4-50-48-58-64-34z" fill="${h.m}"/>`+ga('M186 62c4-14 12-18 14-26 2 8 10 12 14 26',h.w,9)};
+const T={ // tanda di tubuh
+merah:()=>`<g opacity=".75"><ellipse cx="140" cy="168" rx="19" ry="12" fill="#ff5a4a"/><ellipse cx="260" cy="168" rx="19" ry="12" fill="#ff5a4a"/></g>`+is('M122 92c9 14 0 21 0 21s-9-7 0-21zM284 98c9 14 0 21 0 21s-9-7 0-21z','#5bb8f0')+ga('M176 46c-6-7 6-10 0-18M200 42c-6-7 6-10 0-18M224 46c-6-7 6-10 0-18','#ff6a55',5),
+kompres:()=>ko(152,64,96,34,12,U)+ko(156,68,88,26,9,'#8fdcf0')+ga('M168 77h64M168 86h40','#fff',3),
+hidung:()=>bu(200,158,12,'#ff5a4a'),
+masker:()=>ga('M150 172L112 150M250 172l38-22',U,4)+is('M148 160c34-12 70-12 104 0v34c-16 30-88 30-104 0z',U)+is('M153 164c30-10 64-10 94 0v28c-14 24-80 24-94 0z','#8fe0c0')+ga('M166 176h68M166 190h68','#4fb892',3),
+memar:()=>`<ellipse cx="243" cy="368" rx="19" ry="15" fill="#ff8f8f"/>`,
+lecet:()=>ga('M233 362l8 7M242 358l10 9M236 374l7 5','#d8343a',4),
+plester:()=>`<g transform="translate(243 368) scale(.82) translate(-32 -32)">${ALAT.plester[1]}</g>`,
+bengkak:()=>`<g transform="rotate(-54 126 270)"><ellipse cx="126" cy="270" rx="27" ry="23" fill="#ff8f8f"/></g>`+ga('M92 238l-12-9M86 256l-15-2M103 224l-6-13','#e3342f',5),
+rontgen:()=>`<g transform="translate(126 270)">${ko(-58,-52,116,104,10,U)}${ko(-52,-46,104,92,6,'#17407a')}${ga('M34-38L6 -4','#e8f6ff',13)}${ga('M-3 5l-27 34','#e8f6ff',13)}${ga('M10-14l-6 9 8 3-10 10','#17407a',3)}${ga('M-28-20l14 10M-34-6l18 3','#ffc933',4)}</g>`,
+bengkakKaki:()=>`<ellipse cx="236" cy="375" rx="27" ry="17" fill="#ff8f8f"/>`+ga('M270 364l12-6M272 377h13M200 366l-8-5','#e3342f',5),
+rontgenKaki:()=>`<g transform="translate(240 374)">${ko(-50,-50,100,100,10,U)}${ko(-44,-44,88,88,6,'#17407a')}${ga('M-6-34v20','#e8f6ff',13)}${ga('M0 2l1 18M4 30l24 3','#e8f6ff',13)}${ga('M-14-6l9 3-3 5 10 2','#ffc933',4)}${ga('M-28-16l12 7M-32 2h13','#ffc933',4)}</g>`,
+tongkat:()=>[72,328].map(x=>ga(`M${x-15} 236h30M${x-11} 238l8 74v96M${x+11} 238l-8 74M${x-7} 306h14`,U,13)+ga(`M${x-11} 240l8 72v94M${x+11} 240l-8 72h-6M${x-8} 292h16`,'#ffc933',6)+ga(`M${x-15} 236h30`,'#e3342f',7)).join(''),
+gendongan:()=>ga('M110 300L176 214M262 330l-36-116','#ffc933',10)+is('M84 286c40-14 130 2 184 20-6 40-60 50-130 44-32-2-54-30-54-64z','#ffc933')+ga('M92 292c40-12 120 2 168 18','#e0a010',5),
+mules:()=>ga('M178 300c0-26 46-26 46 2 0 22-32 20-32 2 0-12 16-12 16 0','#e3342f',6)+ga('M146 290l-10-6M254 290l10-6M148 316l-12 4M252 316l12 4','#e3342f',4),
+bantal:()=>`<g transform="translate(200 298) scale(1.5) translate(-32 -36)">${ALAT.bantal[1]}</g>`,
+kelilip:()=>`<ellipse cx="235" cy="135" rx="19" ry="17" fill="#ffc2c2"/>`+is('M250 152c9 14 0 22 0 22s-9-8 0-22zM232 158c7 12 0 18 0 18s-7-6 0-18z','#5bb8f0'),
+kacamata:()=>ko(139,114,54,42,18,U)+ko(207,114,54,42,18,U)+ga('M190 128c6-5 14-5 20 0M140 128l-28-8M260 128l28-8',U,7)+ga('M152 138l12-12M220 138l12-12','#8a6fb0',6),
+lubang:()=>bu(214,175,4.5,'#4a2a18'),tambalan:()=>bu(214,175,5,'#ffc933')+ga('M224 160l4-6M229 166l7-2','#ffc933',3),
+kilau:()=>is('M182 164l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM216 188l2 5 5 2-5 2-2 5-2-5-5-2 5-2z','#5bd0ff')};
+const TITIK={ // gambar kecil pada titik perawatan
+kuman:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${ga('M-10-6l-5-4M10-6l5-4M-11 5l-5 3M11 5l5 3M0-11v-6',U,3)}${bu(0,0,11,'#7cc62f')}${bu(-4,-2,2.4,U)}${bu(4,-2,2.4,U)}${ga('M-4 5c3-3 5-3 8 0',U,2)}</g>`,
+kumanGigi:(x,y)=>TITIK.kuman(x,y,.45),
+ingus:(x,y)=>is(`M${x-5} ${y-8}h10v10c0 9-10 9-10 0z`,'#a6cf3a'),
+kotor:(x,y)=>bu(x,y,6,'#6b4a2a')+bu(x+6,y+3,3,'#6b4a2a'),
+debu:(x,y)=>bu(x,y,4,'#5a3a1c'),
+bentol:(x,y)=>bu(x,y,10,'#ff7a70')+bu(x,y,4,'#ffd0c8'),
+busa:(x,y)=>bu(x-6,y+2,8,'#fff')+bu(x+6,y+4,7,'#e8fbff')+bu(x+1,y-6,7,'#fff')+`<circle cx="${x+1}" cy="${y-6}" r="7" fill="none" stroke="#9fd6e8" stroke-width="1.500"/>`,
+krim:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="8" fill="#fff" stroke="#c9d6e6" stroke-width="2"/>`,
+gips:(x,y)=>`<g transform="translate(${x} ${y}) rotate(-54)">${ko(-13,-25,26,50,6,'#c3cfdf')}${ko(-12,-24,23,48,6,'#fff')}${ga('M-4-22v44M4-22v44','#dfe6f0',2)}</g>`,
+gipsKaki:(x,y)=>ko(x-26,y-11,x>240?60:52,24,7,'#c3cfdf')+ko(x-25,y-10,x>240?57:49,21,7,'#fff')+ga(`M${x-22} ${y-3}h42M${x-22} ${y+5}h42`,'#dfe6f0',2),
+bintang:(x,y)=>is(`M${x} ${y-9}l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200-5.600-3.200-5.600 3.200 1.300-6.200-4.700-4.300 6.300-.7z`,'#8a4fd0'),
+hati:(x,y)=>is(`M${x} ${y+8}c-18-12-9-22 0-12 9-10 18 0 0 12z`,'#e3342f'),
+tetes:(x,y)=>is(`M${x} ${y-10}c9 13 0 18 0 18s-9-5 0-18z`,'#2f8fe0'),
+losion:(x,y)=>`<g opacity=".8">${bu(x,y,10,'#ffe48a')}${ga(`M${x-4} ${y}l3 4 6-7`,U,2.5)}</g>`};
+const LENGAN=[[143,247],[131,263],[119,279],[107,295]],BINTIK=[[262,186],[110,290],[290,290],[160,366]];
+/* langkah: a alat, p titik, s sebutan, d detik per titik, z sorot [x,y,lebar], g gambar sebelum, j gambar sesudah, x hapus tanda, t tambah tanda, k perintah, o hasil */
+const SAKIT={
+demam:{n:'Demam',i:'termometer',e:'Badanku panas dan lemas.',w:['merah'],l:[
+ {a:'termometer',p:[[200,82]],d:1.300,k:'Ukur suhunya di dahi dengan termometer.',o:'Suhunya 39 derajat. Demam!'},
+ {a:'kompres',p:[[200,82]],t:['kompres'],k:'Tempelkan kompres hangat di dahi.',o:'Badannya terasa lebih nyaman.'},
+ {a:'minum',p:[[200,184]],k:'Beri minum air yang cukup.',o:'Glek, glek! Tidak kekurangan cairan.'},
+ {a:'sirup',p:[[200,184]],x:['merah','kompres'],k:'Berikan sirup obat dengan takaran dari dokter.',o:'Suhunya turun jadi 36,8 derajat.'}],
+ f:'Demam sering berarti tubuh sedang melawan kuman. Banyak minum dan istirahat, ya.'},
+pilek:{n:'Batuk pilek',i:'kain',e:'Uhuk! Hidungku meler.',w:['hidung'],l:[
+ {a:'stetoskop',p:[[178,262],[222,262]],d:.8,b:1,k:'Dengarkan dada kiri dan kanan dengan stetoskop.',o:'Dug, dug! Detak jantungnya bagus.'},
+ {a:'kain',p:[[192,174],[208,174],[200,184]],g:'ingus',d:.25,z:[200,170,240],k:'Usap ingusnya dengan kain bersih.',o:'Hidungnya sudah lega.'},
+ {a:'minum',p:[[200,184]],x:['hidung'],k:'Beri minum air hangat.',o:'Tenggorokannya lebih nyaman.'},
+ {a:'masker',p:[[200,180]],t:['masker'],k:'Pasang masker supaya temannya tidak tertular.',o:'Hebat! Batuknya tidak menyebar.'}],
+ f:'Saat batuk, tutup mulut dengan siku bagian dalam, lalu cuci tangan.'},
+gigi:{n:'Sakit gigi',i:'gigi',m:1,e:'Aduh, gigiku ngilu.',w:['lubang'],l:[
+ {a:'senter',p:[[200,182]],z:[200,175,200],k:'Terangi mulutnya dengan senter.',o:'Ada kuman dan satu gigi berlubang!'},
+ {a:'sikat',p:[[182,173],[194,196],[206,196],[218,190],[200,172]],g:'kumanGigi',j:'busa1',d:.3,z:[200,180,150],k:'Sikat semua kuman sampai hilang.',o:'Kumannya kabur!'},
+ {a:'tambal',p:[[214,175]],x:['lubang'],t:['tambalan'],z:[200,180,150],k:'Tambal gigi yang berlubang.',o:'Lubangnya sudah tertutup.'},
+ {a:'minum',p:[[200,182]],t:['kilau'],z:[200,175,200],k:'Beri air untuk berkumur.',o:'Kumur, kumur! Giginya berkilau.'}],
+ f:'Sikat gigi dua kali sehari, setelah sarapan dan sebelum tidur.'},
+lecet:{n:'Lutut lecet',i:'plester',e:'Aku jatuh dari sepeda.',w:['memar','lecet'],l:[
+ {a:'sabun',p:[[230,360],[252,360],[234,380],[254,378]],g:'kotor',d:.3,z:[235,355,230],k:'Bersihkan kotorannya dengan air dan sabun.',o:'Kotorannya sudah hilang.'},
+ {a:'kain',p:[[243,368]],z:[235,355,230],k:'Keringkan pelan-pelan dengan kain bersih.',o:'Lukanya kering dan bersih.'},
+ {a:'salep',p:[[243,368]],x:['lecet'],z:[235,355,230],k:'Oleskan salep tipis-tipis.',o:'Perihnya berkurang.'},
+ {a:'plester',p:[[243,368]],x:['memar'],t:['plester'],z:[235,355,230],k:'Tutup lukanya dengan plester.',o:'Lukanya terlindungi.'}],
+ f:'Luka perlu dicuci dulu sebelum ditutup, supaya kuman tidak ikut masuk.'},
+patah:{n:'Tangan patah',i:'tulang',e:'Tanganku sakit setelah jatuh.',w:['bengkak'],l:[
+ {a:'rontgen',p:[[126,270]],d:1.300,t:['rontgen'],k:'Foto tulang tangannya dengan rontgen.',o:'Terlihat! Tulangnya retak.'},
+ {a:'gips',p:LENGAN,j:'gips',d:.35,x0:['rontgen'],x:['bengkak'],z:[150,275,260],k:'Balut tangannya dengan gips dari atas ke bawah.',o:'Tulangnya aman dan tidak goyang.'},
+ {a:'spidol',p:[[137,254],[113,287]],j:'hati',d:.4,z:[150,275,260],k:'Gambar hati di gipsnya dengan spidol.',o:'Gipsnya jadi cantik!'},
+ {a:'gendongan',p:[[160,310]],t:['gendongan'],k:'Pasang gendongan untuk menyangga tangannya.',o:'Tangannya bisa beristirahat.'}],
+ f:'Tulang yang retak bisa menyambung lagi. Gips menjaganya tetap diam selama sembuh.'},
+kaki:{n:'Kaki patah',i:'kaki',e:'Kakiku sakit setelah main bola.',w:['bengkakKaki'],l:[
+ {a:'rontgen',p:[[238,374]],d:1.300,t:['rontgenKaki'],k:'Foto tulang kakinya dengan rontgen.',o:'Terlihat! Tulang kakinya retak.'},
+ {a:'gips',p:[[235,366],[237,384],[243,402]],j:'gipsKaki',d:.45,x0:['rontgenKaki'],x:['bengkakKaki'],z:[235,350,230],k:'Balut kakinya dengan gips dari atas ke bawah.',o:'Kakinya aman dan tidak goyang.'},
+ {a:'spidol',p:[[226,378],[252,390]],j:'bintang',d:.4,z:[235,350,230],k:'Gambar bintang di gipsnya dengan spidol.',o:'Gipsnya jadi keren!'},
+ {a:'tongkat',p:[[100,306],[300,306]],t:['tongkat'],d:.8,k:'Berikan tongkat di tangan kiri dan kanan.',o:'Sekarang bisa belajar berjalan pelan-pelan.'}],
+ f:'Tulang butuh beberapa minggu untuk pulih. Pakai tongkat supaya kaki yang sakit tidak menahan beban.'},
+perut:{n:'Sakit perut',i:'perut',e:'Perutku mulas sekali.',w:['mules'],l:[
+ {a:'stetoskop',p:[[200,300]],d:1.200,k:'Dengarkan perutnya dengan stetoskop.',o:'Krucuk, krucuk! Perutnya bergejolak.'},
+ {a:'oralit',p:[[200,184]],k:'Beri oralit supaya cairan tubuhnya kembali.',o:'Tenaganya mulai pulih.'},
+ {a:'bantal',p:[[200,300]],x:['mules'],t:['bantal'],k:'Letakkan bantal hangat di perut.',o:'Ah, hangat dan nyaman.'},
+ {a:'sabun',p:[[94,312],[108,300],[292,300],[306,312]],g:'kumanK',d:.3,k:'Cuci kedua tangannya dengan sabun.',o:'Tangannya bersih dari kuman.'}],
+ f:'Cuci tangan pakai sabun sebelum makan dan setelah dari toilet.'},
+mata:{n:'Mata kelilipan',i:'mata',e:'Ada debu di mataku!',w:['kelilip'],l:[
+ {a:'senter',p:[[235,135]],z:[215,140,240],k:'Lihat matanya dengan senter.',o:'Ada butiran debu di sana.'},
+ {a:'tetes',p:[[228,120],[242,120],[235,128]],j:'tetes1',g:'',d:.4,z:[215,140,220],k:'Teteskan tetes mata tiga kali.',o:'Debunya mulai hanyut.'},
+ {a:'kain',p:[[228,146],[246,140]],g:'debu',x:['kelilip'],d:.35,z:[215,140,220],k:'Usap debu di pinggir mata dengan kain bersih.',o:'Matanya bisa terbuka lagi.'},
+ {a:'kacamata',p:[[200,135]],t:['kacamata'],k:'Pakaikan kacamata pelindung.',o:'Wah, keren sekali!'}],
+ f:'Kalau kelilipan, jangan mengucek mata. Bilas dengan air bersih.'},
+nyamuk:{n:'Digigit nyamuk',i:'nyamuk',e:'Gatal, gatal, gatal!',w:[],l:[
+ {a:'kaca',p:[[110,290]],k:'Periksa bentol di tangannya dengan kaca pembesar.',o:'Benar, ini gigitan nyamuk.'},
+ {a:'sabun',p:BINTIK,j:'busa1',d:.35,k:'Cuci semua bentolnya dengan sabun.',o:'Bentolnya sudah bersih.'},
+ {a:'salep',p:BINTIK,g:'bentol',j:'krim1',d:.35,k:'Oleskan salep di setiap bentol.',o:'Gatalnya hilang.'},
+ {a:'losion',p:[[178,262],[222,262],[290,290],[240,366]],j:'losion1',d:.3,k:'Oleskan losion supaya nyamuk tidak datang lagi.',o:'Nyamuknya menjauh!'}],
+ f:'Jangan digaruk! Buang air yang tergenang supaya nyamuk tidak bertelur.'}};
+TITIK.kumanK=(x,y)=>TITIK.kuman(x,y,.7);
+// ---- Keadaan ----
+let data={stiker:{},suara:true};try{data={...data,...JSON.parse(localStorage.rumahSakitCicak||'{}')}}catch{}
+const simpan=()=>{try{localStorage.rumahSakitCicak=JSON.stringify(data)}catch{}};
+const JML=Object.keys(SAKIT).length;let hewan='kucing',sakit='demam',main=false,ke=0,sudah=[],tanda=new Set,alat=null,otomatis=false,tekan=false,px=0,py=0,salah=0,sela=0,mimik='sakit',gembira=false,kotak=[0,0,400,450],tuju=[0,0,400,450],bagian=0;
+let ac;const nada=(f,d=.12,t='sine',ke=f,v=.12,j=0)=>{if(!data.suara)return;try{ac??=new AudioContext;const o=ac.createOscillator(),g=ac.createGain(),w=ac.currentTime+j;o.type=t;o.frequency.setValueAtTime(f,w);o.frequency.exponentialRampToValueAtTime(ke,w+d);g.gain.setValueAtTime(v,w);g.gain.exponentialRampToValueAtTime(.001,w+d);o.connect(g).connect(ac.destination);o.start(w);o.stop(w+d)}catch{}};
+const lk=()=>SAKIT[sakit].l[ke];
+
+function wajah(h){
+ const P=SAKIT[sakit],sen=mimik=='senang',tut=sakit=='mata'&&tanda.has('kelilip');
+ const mt=(x,t)=>sen?ga(`M${x-13} 138q13-18 26 0`,U,7):t?ga(`M${x-14} 130l24 6-24 7`,U,6):bu(x,136,15,'#fff')+bu(x,139,9,U)+bu(x+3,135,3,'#fff')+`<path d="M${x-17} 130a17 17 0 0 1 34 0z" fill="${hewan=='monyet'?h.m:h.w}"/>`;
+ const alis=sen?'':ga('M146 112l26-10M254 112l-26-10',U,6);
+ const mulut=P.m&&!sen?`<ellipse cx="200" cy="184" rx="36" ry="25" fill="${U}"/><ellipse cx="200" cy="198" rx="22" ry="10" fill="#ff7d8c"/>`+[174,187,200,213].map((x,i)=>ko(x,i%3?163:167,12.5,17,4,'#fff')).join('')+[181,194,207].map((x,i)=>ko(x,i==1?193:190,12.5,13,4,'#fff')).join('')
+  :sen?is('M176 176h48c0 34-48 34-48 0z',U)+is('M186 192c8-7 20-7 28 0-6 9-22 9-28 0z','#ff7d8c')+(sakit=='gigi'?ko(184,176,32,8,3,'#fff'):''):ga('M184 192c8-11 24-11 32 0',U,6);
+ return (hewan=='monyet'?'':`<ellipse cx="200" cy="178" rx="44" ry="32" fill="${h.m}"/>`)+alis+mt(165)+mt(235,tut)+`<ellipse cx="200" cy="158" rx="11" ry="8" fill="${hewan=='kelinci'||hewan=='kucing'?'#ff8fa5':U}"/>`+mulut}
+function gambarTitik(){let r='';
+ SAKIT[sakit].l.forEach((l,i)=>{if(!main&&mimik=='senang')return;l.p.forEach(([x,y],q)=>{const beres=i<ke||i==ke&&sudah[q]>=1;
+  if(!beres&&l.g&&TITIK[l.g])r+=TITIK[l.g](x,y);if(beres&&l.j){const sm=l.j.endsWith('1');if(!sm||i==ke&&main)r+=TITIK[sm?l.j.slice(0,-1):l.j](x,y)}})});return r}
+const RUANG=(()=>{let s='';
+ s+=`<rect x="-2400" y="-2000" width="5200" height="2380" fill="#ffc4d0"/><rect x="-2400" y="262" width="5200" height="118" fill="#ffd9e0"/><rect x="-2400" y="256" width="5200" height="10" fill="#ff9fb3"/><rect x="-2400" y="380" width="5200" height="2000" fill="#7fcfb4"/><rect x="-2400" y="380" width="5200" height="10" fill="#fff"/>`;
+ // jendela, tirai, tiang infus, monitor
+ for(const x of[-420,-1100,900,1500])s+=ko(x,-20,220,190,16,'#fff')+ko(x+12,-8,196,166,8,'#aee3ff')+is(`M${x+12} 130c50-50 90-10 110-30 40-20 60 10 86 0v52a8 8 0 0 1-8 8H${x+20}a8 8 0 0 1-8-8z`,'#8fd37a')+bu(x+160,34,20,'#ffe48a')+ko(x+105,-8,10,166,0,'#fff');
+ s+=[-150,-124,-98,-72].map((x,i)=>is(`M${x} -900h28v1250q-14 12-28 0z`,i%2?'#4fb892':'#66c9a5')).join('')+[470,496,522,548].map((x,i)=>is(`M${x} -900h28v1250q-14 12-28 0z`,i%2?'#4fb892':'#66c9a5')).join('');
+ s+=`<g>${ga('M-12 400V20h40',U,7)}${ga('M-34 402h44',U,8)}${ko(12,26,34,50,8,U)}${ko(16,30,26,42,5,'#eafcff')}${ko(16,48,26,24,5,'#8fdcf0')}${ga('M29 76v26c0 30-18 20-18 50',U,3)}</g>`;
+ s+=ko(336,116,112,82,12,U)+ko(344,124,96,66,6,'#12382f')+`<path id="detak" d="M350 160h22l7-18 10 34 8-22 5 6h32" fill="none" stroke="#5df0a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+ko(386,198,12,190,4,U)+ko(360,382,64,12,6,U);
+ // ranjang
+ s+=ko(28,236,20,176,8,U)+ko(352,236,20,176,8,U)+ko(40,250,320,96,22,'#fff')+ko(40,250,320,96,22,'#c9dcf6')+ko(34,334,332,50,16,'#fff')+ko(34,366,332,26,10,'#8fbdf0');
+ return s})();
+function pasien(){const h=HEWAN[hewan],sen=gembira;const ada=n=>tanda.has(n)?T[n](h):'',bj='#a9dcff';
+ return `<g class="${sen?'lompat':'goyang'}">`+(hewan=='kucing'?ga('M256 330c60 10 70-30 50-54',h.w,20):hewan=='monyet'?ga('M256 334c60 6 74-40 46-56',h.w,11):'')
+ +ga('M170 345v44M232 345l4 44',h.w,42)+`<ellipse cx="164" cy="402" rx="32" ry="17" fill="${h.g}"/><ellipse cx="243" cy="402" rx="32" ry="17" fill="${h.g}"/>`
+ +is('M152 214h96c18 26 28 90 26 138-40 12-108 12-148 0-2-48 8-112 26-138z',bj)+[[182,256],[214,246],[190,286],[238,292],[158,322],[206,330]].map(([x,y])=>`<path d="M${x} ${y+5}c-9-6-4-11 0-6 4-5 9 0 0 6z" fill="#fff"/>`).join('')+ga('M180 214l20 18 20-18','#6fb8e8',6)
+ +(sen?ga('M156 238L104 176M244 238l52-62',h.w,34)+ga('M158 240l-22-26M242 240l22-26',bj,40)+bu(102,172,20,h.w)+bu(298,172,20,h.w):ga('M154 238L102 303M246 238l52 65',h.w,34)+ga('M156 236l-16 20M244 236l16 20',bj,40)+bu(100,306,20,h.w)+bu(300,306,20,h.w))
+ +ada('mules')+ada('bengkak')+ada('memar')+ada('lecet')+ada('bengkakKaki')
+ +telinga[hewan](h)+`<ellipse cx="200" cy="142" rx="94" ry="80" fill="${h.w}"/>`+muka[hewan](h)+ada('merah')+(tanda.has('kelilip')?ada('kelilip'):'')+wajah(h)+ada('hidung')+ada('lubang')+(sen?'':ada('tambalan')+ada('kilau'))
+ +ada('kompres')+ada('masker')+ada('kacamata')+ada('plester')+(sen?'':gambarTitik()+ada('bantal')+ada('gendongan')+ada('rontgen')+ada('rontgenKaki')+ada('tongkat'))+'</g>'}
+function sasaran(){if(!main||!alat||sela)return'';const l=lk();return l.p.map(([x,y],q)=>{if(sudah[q]>=1)return'';const r=(l.p.length>1?16:32)*(l.z?l.z[2]/300:1),k=2*Math.PI*r;return `<circle class="cincin" cx="${x}" cy="${y}" r="${r}" fill="#ffffff55" stroke="#fff" stroke-width="5" stroke-dasharray="9 7"/>`+(sudah[q]?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#12805c" stroke-width="7" stroke-dasharray="${k*sudah[q]} ${k}" transform="rotate(-90 ${x} ${y})"/>`:'')}).join('')}
+const ruang=$('ruang');ruang.innerHTML=RUANG+'<g id="gP"></g><g id="gS"></g><g id="gK"></g>';
+const lukis=()=>{$('gP').innerHTML=pasien();lukisS()},lukisS=()=>$('gS').innerHTML=sasaran();
+const dokter=(t,m='biasa')=>{$('atas').innerHTML=cicak(m)+`<p id="kata" aria-live="polite">${t}</p>`};
+const sorot=z=>{tuju=z?[z[0]-z[2]/2,z[1]-z[2]*.5625,z[2],z[2]*1.125]:main?[0,0,400,420]:[0,-32,400,452]};
+
+// ---- Pilih pasien dan penyakit ----
+const kepala=k=>{const h=HEWAN[k];return `<svg viewBox="70 -36 260 270" aria-hidden="true">${telinga[k](h)}<ellipse cx="200" cy="142" rx="94" ry="80" fill="${h.w}"/>${muka[k](h)}${k=='monyet'?'':`<ellipse cx="200" cy="178" rx="44" ry="32" fill="${h.m}"/>`}${bu(165,136,11,U)+bu(235,136,11,U)}<ellipse cx="200" cy="160" rx="11" ry="8" fill="${U}"/>${ga('M182 180c8 12 28 12 36 0',U,6)}</svg>`};
+function menu(){main=false;alat=null;gembira=false;$('hantu').toggleAttribute('hidden',true);document.querySelector('main').className='pilih';$('pilih').hidden=false;$('baki').hidden=true;
+ const n=Object.keys(data.stiker).length;$('atas').innerHTML=cicak('biasa')+`<div><h1>Rumah Sakit Cicak</h1><p>${n?`${n} dari ${JML} stiker terkumpul`:'Jadilah dokter dan sembuhkan pasiennya!'}</p></div>`;
+ sorot();pilihan()}
+function pilihan(){mimik='sakit';ke=0;sudah=[];tanda=new Set(SAKIT[sakit].w);
+ $('psn').innerHTML=Object.entries(HEWAN).map(([k,h])=>`<button data-k="${k}" aria-pressed="${k==hewan}">${kepala(k)}${h.n}</button>`).join('');
+ $('skt').innerHTML=Object.entries(SAKIT).map(([k,s])=>`<button data-k="${k}" aria-pressed="${k==sakit}">${svg(s.i)}${s.n}${data.stiker[k]?svg('centang','class="cap" role="img"'):''}</button>`).join('');
+ $('bMulai').textContent=`Rawat ${HEWAN[hewan].n}`;$('bSuara').textContent=data.suara?'Suara: nyala':'Suara: mati';ruang.setAttribute('aria-label',`${HEWAN[hewan].n} sakit: ${SAKIT[sakit].n}`);lukis()}
+const klikPilih=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;f(b.dataset.k);nada(520,.08,'sine',700);pilihan();$(id).querySelector(`[data-k=${b.dataset.k}]`).focus({preventScroll:true})};
+klikPilih('psn',k=>hewan=k);klikPilih('skt',k=>sakit=k);
+const acak=a=>a[Math.random()*a.length|0],kocok=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const undi=()=>{hewan=acak(Object.keys(HEWAN).filter(k=>k!=hewan));const b=Object.keys(SAKIT).filter(k=>k!=sakit),s=b.filter(k=>!data.stiker[k]);sakit=acak(s.length?s:b)};
+$('bAcak').onclick=()=>{undi();nada(400,.15,'sine',800);pilihan()};
+$('bSuara').onclick=()=>{data.suara=!data.suara;simpan();pilihan();nada(600)};
+$('bMulai').onclick=mulai;$('bKeluar').onclick=()=>{menu();$('bMulai').focus({preventScroll:true})};
+
+// ---- Merawat ----
+function mulai(){main=true;gembira=false;mimik='sakit';ke=0;sudah=[];sela=0;bagian++;tanda=new Set(SAKIT[sakit].w);document.querySelector('main').className='';$('pilih').hidden=true;$('baki').hidden=false;
+ const pakai=[...new Set(SAKIT[sakit].l.map(l=>l.a))],isi=kocok([...pakai,...kocok(Object.keys(ALAT).filter(a=>!pakai.includes(a))).slice(0,6-pakai.length)]);
+ $('alat').innerHTML=isi.map(a=>`<button data-a="${a}">${svg(a)}${ALAT[a][0]}</button>`).join('');langkah(`“${SAKIT[sakit].e}” `)}
+function langkah(awal=''){const l=lk();sela=0;salah=0;sudah=l.p.map(()=>0);lepas();(l.x0||[]).forEach(x=>tanda.delete(x));sorot(l.z);dokter(awal+l.k);maju();lukis()}
+const maju=()=>{$('maju').innerHTML=SAKIT[sakit].l.map((_,i)=>`<svg viewBox="0 0 24 24"><path d="M12 21C2 14 2 9 3 7c2-5 8-4 9 0 1-4 7-5 9 0 1 2 1 7-9 14z" fill="${i<ke?'#e3342f':'#fff'}" stroke="${U}" stroke-width="1.500"/></svg>`).join('');$('maju').setAttribute('role','img');$('maju').setAttribute('aria-label',`${ke} dari ${SAKIT[sakit].l.length} langkah selesai`)};
+function lepas(){alat=null;otomatis=false;$('hantu').toggleAttribute('hidden',true);document.querySelectorAll('.pegang,.bantu').forEach(b=>b.classList.remove('pegang','bantu'));lukisS()}
+function ambil(b){if(sela||!main)return false;const a=b.dataset.a;if(a!=lk().a){salah++;b.classList.remove('salah');void b.offsetWidth;b.classList.add('salah');nada(180,.2,'triangle',120);dokter(`Itu ${ALAT[a][0].toLowerCase()}. ${lk().k}`);if(salah>1)document.querySelector(`[data-a=${lk().a}]`).classList.add('bantu');return false}
+ if(alat!=a){lepas();alat=a;b.classList.add('pegang');$('hantu').innerHTML=ALAT[a][1];nada(440,.08,'sine',620);lukisS()}return true}
+const geserHantu=e=>{px=e.clientX;py=e.clientY;$('hantu').style.transform=`translate(${px}px,${py}px)`};
+$('alat').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;if(ambil(b)){tekan=true;geserHantu(e);$('hantu').toggleAttribute('hidden',false);try{b.releasePointerCapture(e.pointerId)}catch{}}});
+$('alat').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail==0&&ambil(b)){otomatis=true}}); // papan tombol
+ruang.addEventListener('pointerdown',e=>{if(!main||sela)return;geserHantu(e);if(alat){tekan=true;$('hantu').toggleAttribute('hidden',false)}else dokter(`Ambil alatnya dulu. ${lk().k}`);try{ruang.releasePointerCapture(e.pointerId)}catch{}});
+addEventListener('pointermove',e=>{geserHantu(e);if(alat&&e.pointerType=='mouse')$('hantu').toggleAttribute('hidden',false)});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{tekan=false;if(e.pointerType!='mouse')$('hantu').toggleAttribute('hidden',true)});
+function selesaiLangkah(){const l=lk(),g=bagian;sela=1;(l.x||[]).forEach(x=>tanda.delete(x));(l.t||[]).forEach(x=>tanda.add(x));const dari=SAKIT[sakit].l;
+ [660,880].forEach((f,i)=>nada(f,.16,'sine',f,.12,i*.1));lepas();dokter(l.o,'senang');maju2();lukis();
+ setTimeout(()=>{if(g!=bagian||!main)return;ke++;if(ke<dari.length)langkah();else sembuh()},1700)}
+const maju2=()=>{ke++;maju();ke--};
+function sembuh(){main=false;mimik='senang';gembira=true;tanda=new Set([...tanda].filter(x=>['plester','kacamata'].includes(x)));sorot([200,190,430]);lukis();data.stiker[sakit]=(data.stiker[sakit]||0)+1;simpan();
+ dokter(`${HEWAN[hewan].n} sembuh!`,'senang');[523,659,784,1047].forEach((f,i)=>nada(f,.2,'triangle',f,.14,i*.11));pesta();const g=bagian;
+ setTimeout(()=>{if(g!=bagian)return;const n=Object.keys(data.stiker).length;dlg.innerHTML=`<h2 tabindex="-1">${HEWAN[hewan].n} sudah sembuh!</h2><svg class="stiker" viewBox="-4 -4 108 108" role="img" aria-label="Stiker ${SAKIT[sakit].n}"><path d="${[...Array(24)].map((_,i)=>{const r=i%2?46:52,a=i*Math.PI/12;return(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)}).join('')}z" fill="#ffc933" stroke="${U}" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="35" fill="#fff"/><g transform="translate(25 25) scale(.78)">${IKON[SAKIT[sakit].i]||ALAT[SAKIT[sakit].i][1]}</g></svg><p><b>${n==JML?`Semua ${JML} stiker terkumpul. Kamu dokter hebat!`:`Stiker ${SAKIT[sakit].n}: ${n} dari ${JML} terkumpul.`}</b></p><p>${SAKIT[sakit].f}</p><div class="aksi"><button id="d1">Pilih sendiri</button><button class="utama" id="d2">Pasien berikutnya</button></div>`;dlg.showModal();dlg.querySelector('h2').focus();
+  $('d1').onclick=()=>{dlg.close();menu()};$('d2').onclick=()=>{dlg.close();undi();mulai()}},2300)}
+let kertas=[];const pesta=()=>{kertas=[...Array(40)].map((_,i)=>({x:200+(Math.random()-.5)*60,y:200,a:(Math.random()-.5)*420,b:-200-Math.random()*300,w:['#e3342f','#ffc933','#12805c','#2f8fe0','#fff'][i%5],u:2.2}))};
+const dlg=$('dlg');dlg.addEventListener('cancel',e=>{e.preventDefault();dlg.close();menu()});
+
+// ---- Putaran waktu ----
+let lalu=0,dug=0;
+function kerja(dt,x,y){const l=lk(),r=(l.p.length>1?21:42)*(l.z?Math.max(.55,l.z[2]/300):1);let kena=-1,j=1e9;l.p.forEach(([a,b],q)=>{const d=Math.hypot(a-x,b-y);if(sudah[q]<1&&d<r&&d<j){j=d;kena=q}});if(kena<0)return;
+ sudah[kena]+=dt/(l.d||1);dug-=dt;if(dug<=0){dug=l.a=='stetoskop'?.42:.14;l.a=='stetoskop'?(nada(75,.12,'sine',50,.4),nada(65,.12,'sine',45,.3,.15)):nada(320+sudah[kena]*260,.06,'sine',360+sudah[kena]*260,.05)}
+ if(sudah[kena]>=1){sudah[kena]=1;nada(780,.09,'sine',980);if(sudah.every(s=>s>=1))return selesaiLangkah();lukis()}else lukisS()}
+function bingkai(w){const dt=Math.min(.05,(w-lalu)/1000||0);lalu=w;
+ let beda=0;for(let i=0;i<4;i++){const d=tuju[i]-kotak[i];if(Math.abs(d)>.2){kotak[i]+=d*Math.min(1,dt*7);beda=1}}if(beda)ruang.setAttribute('viewBox',kotak.map(v=>v.toFixed(2)).join(' '));
+ if(main&&alat&&!sela){if(otomatis){const q=sudah.findIndex(s=>s<1);if(q>=0)kerja(dt,...lk().p[q])}else if(tekan){const m=ruang.getScreenCTM().inverse(),q=new DOMPoint(px,py).matrixTransform(m);kerja(dt,q.x,q.y)}}
+ if(kertas.length){kertas=kertas.filter(k=>(k.u-=dt)>0);for(const k of kertas){k.b+=600*dt;k.x+=k.a*dt;k.y+=k.b*dt}$('gK').innerHTML=kertas.map(k=>`<rect x="${k.x.toFixed(1)}" y="${k.y.toFixed(1)}" width="9" height="13" fill="${k.w}" transform="rotate(${(k.u*400|0)} ${k.x.toFixed(1)} ${k.y.toFixed(1)})"/>`).join('')}
+ requestAnimationFrame(bingkai)}
+addEventListener('blur',()=>tekan=false);
+document.oncontextmenu=e=>e.preventDefault();
+// Dipakai bila dibungkus jadi aplikasi Android
+window.labJeda=()=>{tekan=false;ac?.suspend?.();const lanjut=()=>{ac?.resume?.()};addEventListener('pointerdown',lanjut,{once:true})};
+window.labKembali=()=>{if(dlg.open){dlg.close();menu();return true}if(!main&&!gembira)return false;bagian++;menu();return true};
+menu();kotak=[...tuju];ruang.setAttribute('viewBox',kotak.join(' '));requestAnimationFrame(bingkai);
+}
+</script></body></html>

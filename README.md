@@ -93,3 +93,9 @@ KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh
 ```
 
 Naikkan `versionCode` di `AndroidManifest.xml` untuk setiap pembaruan, dan selalu pakai kunci yang sama. Jangan simpan kunci di repo. Font Baloo 2 berlisensi SIL OFL (`game-sains/android/font/LICENSE`).
+
+## Game 2D: Petualangan Cicak
+
+`game-petualangan/index.html` adalah game platformer mandiri. Buka langsung di browser. Kumpulkan catatan Prof. Cicak di lima tempat, panjat dinding, dan lepas ekor untuk mengecoh kucing.
+
+Kendali: panah atau A/D untuk jalan, spasi untuk lompat, X untuk lepas ekor, P untuk jeda. Di HP muncul tombol sentuh.

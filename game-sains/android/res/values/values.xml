@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Lab Cicak</string>
+  <color name="kuning">#ffc933</color>
+  <style name="Lab" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/kuning</item>
+    <item name="android:statusBarColor">@color/kuning</item>
+    <item name="android:navigationBarColor">#3a2350</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
+</resources>

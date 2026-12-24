@@ -83,3 +83,13 @@ Semua request `POST/PATCH` wajib `Content-Type: application/json` (perlindungan 
 ## Game sains: Lab Cicak
 
 Game edukasi kimia yang berdiri sendiri, terpisah dari MainBareng. Buka `game-sains/index.html` langsung di browser, tanpa instalasi. Tembak atom untuk merakit molekul, halau radikal bebas, lalu campur molekul di meja ramuan. Meja eksperimen berisi tiga percobaan: wujud zat, asam-basa, dan gunung api soda kue. Kuis sains berisi 48 soal dari empat topik. Ruang teliti berisi teleskop dan mikroskop untuk mencari 14 benda yang hilang.
+
+### Aplikasi Android
+
+`game-sains/android/build.sh` merakit `dist/lab-cicak.apk` dari `game-sains/index.html`, tanpa Android Studio. Aplikasi berjalan offline dan tidak meminta izin apa pun.
+
+```bash
+KEYSTORE=/lokasi/lab-cicak.jks KEYSTORE_PASS=... game-sains/android/build.sh
+```
+
+Naikkan `versionCode` di `AndroidManifest.xml` untuk setiap pembaruan, dan selalu pakai kunci yang sama. Jangan simpan kunci di repo. Font Baloo 2 berlisensi SIL OFL (`game-sains/android/font/LICENSE`).

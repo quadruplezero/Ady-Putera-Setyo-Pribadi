@@ -574,6 +574,13 @@ function judul(){const n=berikut(),ada=Object.keys(data.bintang).length;
  layar(`<div><section><h2>Lab Cicak</h2><p>Prof. Cicak mau merakit 15 molekul. Tembak atom yang tepat, halau radikal bebas, dan racik ramuan sebelum labnya kepanasan!</p><div class="aksi"><button id="a1">${ada&&n?'Lanjut ke molekul '+(n+1):'Mulai meracik'}</button><button class="dua" id="a4">Meja eksperimen</button><button class="dua" id="a3">Meja ramuan</button><button class="dua" id="a6">Ruang teliti</button><button class="dua" id="a5">Kuis</button><button class="dua" id="a2">Buku lab</button></div></section>${cicak('biasa')}</div>`,'poster',{a1:()=>mulai(n),a2:()=>buku(judul),a3:()=>meja(judul),a4:()=>eksperimen(judul),a5:()=>kuis(judul),a6:()=>teliti(judul)})}
 $('bJeda').onclick=jeda;$('bTeliti').onclick=()=>{if(main)teliti(lanjut)};$('bKuis').onclick=()=>{if(main)kuis(lanjut)};$('bEks').onclick=()=>{if(main)eksperimen(lanjut)};$('bRamuan').onclick=()=>{if(main)meja(lanjut)};$('bBuku').onclick=()=>{if(main)buku(lanjut)};
 $('bSuara').onclick=e=>{suara=!suara;e.target.textContent=suara?'Suara':'Bisu'};
+// Dipakai aplikasi Android: jeda saat aplikasi ditinggal, dan tombol kembali (false berarti keluar aplikasi)
+window.labJeda=jeda;
+window.labKembali=()=>{
+ if(main){jeda();return true}
+ if(!dlg.open)return true;if(dlg.classList.contains('poster'))return false;
+ const t=[...dlg.querySelectorAll('.aksi button')],b=['Lanjut main','Kembali','Keluar','Pilih topik'].map(n=>t.find(b=>b.textContent==n)).find(Boolean);
+ b?b.click():judul();return true};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)jeda()});
 const boot=d=>{mulai(d?.lv??berikut(),d?.skor||0);if(d?.mulai)jeda();else judul();requestAnimationFrame(detak)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv,skor:skorAwal,mulai:!dlg.classList.contains('poster')}));

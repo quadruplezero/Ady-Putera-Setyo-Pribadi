@@ -82,4 +82,4 @@ Semua request `POST/PATCH` wajib `Content-Type: application/json` (perlindungan 
 
 ## Game sains: Lab Cicak
 
-Game edukasi kimia yang berdiri sendiri, terpisah dari MainBareng. Buka `game-sains/index.html` langsung di browser, tanpa instalasi. Tembak atom untuk merakit molekul, halau radikal bebas, lalu campur molekul di meja ramuan. Meja eksperimen berisi tiga percobaan: wujud zat, asam-basa, dan gunung api soda kue. Kuis sains berisi 48 soal dari empat topik.
+Game edukasi kimia yang berdiri sendiri, terpisah dari MainBareng. Buka `game-sains/index.html` langsung di browser, tanpa instalasi. Tembak atom untuk merakit molekul, halau radikal bebas, lalu campur molekul di meja ramuan. Meja eksperimen berisi tiga percobaan: wujud zat, asam-basa, dan gunung api soda kue. Kuis sains berisi 48 soal dari empat topik. Ruang teliti berisi teleskop dan mikroskop untuk mengamati 14 benda.

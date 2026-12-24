@@ -79,3 +79,7 @@ Semua request `POST/PATCH` wajib `Content-Type: application/json` (perlindungan 
 - Chat grup per sesi/klub, klub privat dengan persetujuan admin
 - Peta lokasi lapangan & pencarian berdasarkan jarak
 - Aplikasi mobile (React Native/Flutter) memakai API yang sama
+
+## Game sains: Lab Cicak
+
+Game edukasi kimia yang berdiri sendiri, terpisah dari MainBareng. Buka `game-sains/index.html` langsung di browser, tanpa instalasi.

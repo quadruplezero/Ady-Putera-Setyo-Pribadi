@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Lab Cicak</title>
+<meta name="claude:search" content="Lab Cicak adalah game sains berbahasa Indonesia. Pemain menangkap atom yang memantul di tabung kaca untuk merakit 15 molekul, dari hidrogen sampai glisin, dengan menghitung jumlah ikatan tiap atom sebelum lab kepanasan. Bergaya kartun kuning cerah dengan profesor cicak. Game edukasi kimia, puzzle molekul, arcade.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--kuning:#ffc933;--ungu:#3a2350;--ungu2:#573a73;--krem:#fff8e3;--merah:#e3342f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--kuning);color:var(--ungu);font:500 16px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden}
+button{font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;min-height:44px;padding:8px 18px;border:0;border-radius:14px;background:var(--merah);color:#fff;box-shadow:0 4px 0 #9d1b1f;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9d1b1f}
+button.dua{background:#fff;color:var(--ungu);box-shadow:0 4px 0 #cbb9d6}
+:focus-visible{outline:3px solid #1479d1;outline-offset:3px}
+h1,h2,p{margin:0}
+#mesin{height:100%;max-width:1240px;margin:auto;padding:12px;display:grid;gap:10px;grid-template:auto minmax(0,1fr) auto/minmax(0,2fr) minmax(0,3fr)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+header h1{font-size:28px;font-weight:800;line-height:1;margin-right:auto}
+header b{font-size:22px;font-variant-numeric:tabular-nums}
+header button{padding:6px 12px;font-size:15px}
+#kerja{background:var(--krem);border-radius:24px;box-shadow:0 6px 0 #d99f10;padding:16px;display:flex;flex-direction:column;gap:8px}
+#kerja h2{font-size:26px;line-height:1.05;font-weight:800}
+#denah{flex:1;width:100%;min-height:0}
+#bicara{display:flex;gap:10px;align-items:center}
+#bicara svg{width:112px;flex:none}
+#pesan{background:var(--ungu);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;flex:1}
+#rumah{background:var(--ungu);border-radius:28px;box-shadow:0 6px 0 #22122f;padding:14px;display:grid;grid-template:minmax(0,1fr)/34px minmax(0,1fr);gap:12px;min-height:0}
+#termo{background:#22122f;border-radius:17px;position:relative;overflow:hidden}
+#termo i{position:absolute;inset:auto 5px 5px;height:10%;border-radius:12px;background:var(--merah);transition:height .2s}
+#termo::after{content:"";position:absolute;inset:5px;background:repeating-linear-gradient(0deg,transparent 0 9%,#ffffff55 9% 10%)}
+canvas{width:100%;height:100%;min-height:0;display:block;border-radius:18px;touch-action:none;cursor:pointer}
+footer{grid-column:1/-1;display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;font-weight:700}
+footer span{display:flex;align-items:center;gap:6px}
+footer i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;border:2px solid var(--ungu)}
+dialog{border:0;border-radius:28px;background:var(--krem);color:var(--ungu);padding:24px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 8px 0 #22122f;overflow:auto}
+dialog::backdrop{background:#3a2350b8}
+dialog h2{font-size:36px;font-weight:800;line-height:1.05}dialog h2:focus{outline:0}
+dialog>*+*{margin-top:12px}
+.aksi{display:flex;gap:12px;flex-wrap:wrap}
+.lebar{width:min(960px,calc(100vw - 24px))}
+.poster{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;background:radial-gradient(circle at 72% 50%,#ffe48a 0 24%,#ffd658 24.2% 42%,var(--kuning) 42.2%);box-shadow:none;padding:24px max(5vw,20px)}
+.poster>div{min-height:100%;max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+.poster h2{font-size:clamp(52px,10vw,104px);line-height:.85}
+.poster p{font-size:18px;max-width:34ch;margin:18px 0}
+.poster svg{width:100%;max-height:78dvh}
+.bintang{display:flex;gap:4px}.bintang svg{width:34px}
+#hasil{display:block;width:100%;height:190px}
+#buku{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#buku button{background:#fff;color:var(--ungu);box-shadow:0 4px 0 #dfd0a4;text-align:left;padding:12px;font-size:16px;display:grid;gap:2px;align-content:start}
+#buku button:disabled{background:#efe3c0;color:#6b5a78;box-shadow:none;cursor:default}
+#buku strong{font-size:24px}#buku .bintang svg{width:18px}
+.terbang{position:fixed;width:36px;height:36px;margin:-18px;border-radius:50%;border:3px solid var(--ungu);pointer-events:none;z-index:5}
+@media(max-width:680px){
+#mesin{grid-template:auto minmax(0,42%) minmax(0,1fr) auto/minmax(0,1fr);padding:10px;gap:9px}
+header{gap:6px 10px}header h1{font-size:22px;flex:1 0 40%}header b{font-size:18px}header button{padding:4px 6px;font-size:15px;flex:1 1 30%}
+#kerja{padding:10px 12px;gap:4px}#kerja h2{font-size:21px}#bicara svg{width:62px}#pesan{padding:7px 11px;font-size:15px;line-height:1.25}
+#rumah{padding:9px;gap:8px;grid-template:minmax(0,1fr)/24px minmax(0,1fr)}footer{font-size:14px;gap:4px 12px}
+.poster{background:radial-gradient(circle at 50% 28%,#ffe48a 0 30%,#ffd658 30.2% 48%,var(--kuning) 48.2%)}
+.poster>div{grid-template-columns:1fr;align-content:center;gap:8px}.poster svg{order:-1;max-height:44dvh}.poster p{margin:12px 0}
+}
+@media(max-height:560px){#bicara svg{width:56px}footer{display:none}}
+</style></head><body>
+<main id="mesin">
+<header><h1>Lab Cicak</h1><span>Skor <b id="skor">0</b></span><span>Kombo <b id="kombo">x1</b></span>
+<button class="dua" id="bBuku">Buku lab</button><button class="dua" id="bSuara" aria-pressed="true">Suara: nyala</button><button class="dua" id="bJeda">Jeda</button></header>
+<section id="kerja"><h2 id="judul"></h2><svg id="denah" role="img"></svg><div id="bicara"><span id="prof"></span><p id="pesan" aria-live="polite"></p></div></section>
+<section id="rumah"><div id="termo" role="meter" aria-label="Suhu lab" aria-valuemin="0" aria-valuemax="100"><i></i></div><canvas id="tabung" aria-label="Tabung berisi atom. Ketuk atom, atau tekan tombol H, O, N, C, L di keyboard."></canvas></section>
+<footer id="kunci"></footer>
+</main>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const U={H:{n:'Hidrogen',v:1,w:'#ffffff',t:'#3a2350'},O:{n:'Oksigen',v:2,w:'#e3342f',t:'#fff'},N:{n:'Nitrogen',v:3,w:'#2467d8',t:'#fff'},C:{n:'Karbon',v:4,w:'#3b3b45',t:'#fff'},Cl:{n:'Klorin',v:1,w:'#2f9e44',t:'#fff'}};
+// a: atom [unsur,x,y]; b: ikatan [dari,ke,jumlah]. Jumlah ikatan tiap atom harus sama dengan valensinya.
+const M=[
+{n:'Hidrogen',f:'H2',k:'Gas paling ringan. Gandengkan dua atom yang sama!',s:'Saat hidrogen terbakar, hasilnya air. Karena itu ia dilirik sebagai bahan bakar bersih.',a:[['H',-.5,0],['H',.5,0]],b:[[0,1,1]]},
+{n:'Air',f:'H2O',k:'Kamu minum ini setiap hari.',s:'Es mengapung karena molekul air tersusun lebih renggang saat membeku.',a:[['O',0,0],['H',-.8,.6],['H',.8,.6]],b:[[0,1,1],[0,2,1]]},
+{n:'Oksigen',f:'O2',k:'Tarik napas! Ini gas yang dicari tubuhmu.',s:'Sekitar 21% udara kering adalah oksigen.',a:[['O',-.55,0],['O',.55,0]],b:[[0,1,2]]},
+{n:'Hidrogen klorida',f:'HCl',k:'Larutannya ada di dalam lambungmu.',s:'Larut dalam air, ia menjadi asam klorida, asam yang membantu lambung mencerna protein.',a:[['H',-.55,0],['Cl',.55,0]],b:[[0,1,1]]},
+{n:'Amonia',f:'NH3',k:'Baunya menusuk hidung, tapi petani membutuhkannya.',s:'Amonia adalah bahan baku utama pupuk nitrogen.',a:[['N',0,0],['H',-.95,.35],['H',.95,.35],['H',0,1]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+{n:'Karbon dioksida',f:'CO2',k:'Gelembung di minuman soda.',s:'Tumbuhan menyerap gas ini untuk fotosintesis.',a:[['O',-1.1,0],['C',0,0],['O',1.1,0]],b:[[0,1,2],[1,2,2]]},
+{n:'Metana',f:'CH4',k:'Isi utama biogas dari kotoran sapi.',s:'Metana juga komponen utama gas alam, dan termasuk gas rumah kaca yang kuat.',a:[['C',0,0],['H',0,-1],['H',1,0],['H',0,1],['H',-1,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+{n:'Nitrogen',f:'N2',k:'Gas terbanyak di udara. Lihat, ikatannya tiga!',s:'Sekitar 78% udara adalah nitrogen. Ikatan rangkap tiganya sangat kuat sehingga gas ini sulit bereaksi.',a:[['N',-.55,0],['N',.55,0]],b:[[0,1,3]]},
+{n:'Hidrogen peroksida',f:'H2O2',k:'Mirip air, tapi kelebihan satu oksigen.',s:'Dipakai sebagai antiseptik dan pemutih. Ia terurai menjadi air dan oksigen.',a:[['O',-.5,0],['O',.5,0],['H',-1.2,-.7],['H',1.2,.7]],b:[[0,1,1],[0,2,1],[1,3,1]]},
+{n:'Formaldehida',f:'CH2O',k:'Larutannya disebut formalin.',s:'Formalin mengawetkan spesimen biologi. Bahan ini berbahaya dan dilarang untuk makanan.',a:[['C',0,0],['O',0,-1.05],['H',-.85,.6],['H',.85,.6]],b:[[0,1,2],[0,2,1],[0,3,1]]},
+{n:'Etilena',f:'C2H4',k:'Gas yang membuat pisang cepat matang.',s:'Etilena adalah hormon tumbuhan berwujud gas. Buah matang bisa memicu buah lain di dekatnya.',a:[['C',-.55,0],['C',.55,0],['H',-1.2,-.8],['H',-1.2,.8],['H',1.2,-.8],['H',1.2,.8]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+{n:'Etanol',f:'C2H5OH',k:'Alkohol dalam cairan pembersih tangan.',s:'Campuran sekitar 70% etanol dengan air membunuh kuman lebih baik daripada etanol murni.',a:[['C',-1,0],['C',0,0],['O',1,0],['H',1.7,-.7],['H',-2,0],['H',-1,-1],['H',-1,1],['H',0,-1],['H',0,1]],b:[[0,1,1],[1,2,1],[2,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1]]},
+{n:'Asam asetat',f:'CH3COOH',k:'Rasa asam di sambal cukamu.',s:'Bakteri dapat mengubah etanol menjadi asam asetat. Begitulah cuka tradisional dibuat.',a:[['C',-1,0],['C',0,0],['O',.55,-.95],['O',.85,.65],['H',1.8,.65],['H',-2,0],['H',-1,-1],['H',-1,1]],b:[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[0,5,1],[0,6,1],[0,7,1]]},
+{n:'Urea',f:'CO(NH2)2',k:'Pupuk butiran putih di sawah.',s:'Tubuhmu juga membuat urea untuk membuang kelebihan nitrogen lewat urine.',a:[['C',0,0],['O',0,-1.05],['N',-.95,.5],['N',.95,.5],['H',-1.9,.15],['H',-.95,1.5],['H',1.9,.15],['H',.95,1.5]],b:[[0,1,2],[0,2,1],[0,3,1],[2,4,1],[2,5,1],[3,6,1],[3,7,1]]},
+{n:'Glisin',f:'C2H5NO2',k:'Asam amino paling sederhana, bata penyusun protein.',s:'Glisin pernah terdeteksi di komet 67P. Bahan penyusun kehidupan ada juga di luar angkasa!',a:[['N',-1.5,0],['H',-2.3,-.6],['H',-2.3,.6],['C',-.5,0],['H',-.5,-1],['H',-.5,1],['C',.5,0],['O',.9,-1],['O',1.4,.55],['H',2.35,.3]],b:[[0,1,1],[0,2,1],[0,3,1],[3,4,1],[3,5,1],[3,6,1],[6,7,2],[6,8,1],[8,9,1]]}
+];
+const rumus=f=>f.replace(/\d/g,d=>'<tspan>'+'₀₁₂₃₄₅₆₇₈₉'[d]+'</tspan>').replace(/<\/?tspan>/g,'');
+const pelan=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let data={bintang:{},rekor:0};try{data={...data,...JSON.parse(localStorage.labCicak||'{}')}}catch{}
+const simpan=()=>{try{localStorage.labCicak=JSON.stringify(data)}catch{}};
+const berikut=()=>{const i=M.findIndex((_,i)=>!data.bintang[i]);return i<0?0:i};
+
+// Prof. Cicak
+const cicak=m=>{const g=m=='gosong',k=g?'#6d5560':'#ff7d5c',k2=g?'#4d3b45':'#dd5638',jas=g?'#b9b0b5':'#fff';
+return `<svg viewBox="0 0 260 270" aria-hidden="true">
+<path d="M168 225c50 18 76-10 62-38-10-20-38-8-28 8" fill="none" stroke="${k2}" stroke-width="17" stroke-linecap="round"/>
+<path d="M95 235l-14 24M150 235l16 24" stroke="${k2}" stroke-width="18" stroke-linecap="round"/><path d="M62 262h36M148 262h38" stroke="${k}" stroke-width="13" stroke-linecap="round"/>
+<path d="M82 142q42-16 84 0l16 96q-58 18-116 0z" fill="${jas}"/><path d="M142 137l24 5 16 96q-14 5-30 6z" fill="#3a2350" opacity=".13"/>
+<path d="M108 138l16 32 17-32z" fill="${k}"/><path d="M124 170v76" stroke="#3a2350" stroke-width="3"/><circle cx="133" cy="192" r="3.5" fill="#3a2350"/><circle cx="133" cy="214" r="3.5" fill="#3a2350"/>
+<path d="M166 156q38 8 34-34" fill="none" stroke="${jas}" stroke-width="21" stroke-linecap="round"/><path d="M200 116l-12-15M200 116l2-20M200 116l15-12" stroke="${k}" stroke-width="9" stroke-linecap="round"/>
+<path d="M86 156q-36 14-42 40" fill="none" stroke="${jas}" stroke-width="21" stroke-linecap="round"/>
+<path d="M34 166h20v20l19 38q4 10-7 10H22q-11 0-7-10l19-38z" fill="#d8f6f5"/><path d="M27 203h34l12 22q3 9-7 9H22q-10 0-7-9z" fill="${g?'#3a2350':'#e3342f'}"/><path d="M31 166h26" stroke="#3a2350" stroke-width="6" stroke-linecap="round"/><path d="M40 176v14l-10 22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="214" r="4" fill="#fff" opacity=".7"/>
+<circle cx="50" cy="197" r="9" fill="${k}"/>
+<path d="M40 88c0-48 38-66 84-66s86 20 86 66c0 38-38 60-86 60S40 126 40 88z" fill="${k}"/>
+<path d="M210 88c0 38-38 60-86 60q-40 0-64-20 90 18 126-74 24 12 24 34z" fill="${k2}" opacity=".5"/>
+<circle cx="116" cy="34" r="6" fill="${k2}"/><circle cx="138" cy="42" r="4" fill="${k2}"/><circle cx="101" cy="44" r="4" fill="${k2}"/>
+<path d="M38 74h174" stroke="#3a2350" stroke-width="11"/><circle cx="84" cy="74" r="35" fill="#3a2350"/><circle cx="166" cy="74" r="35" fill="#3a2350"/><circle cx="84" cy="74" r="27" fill="#fff"/><circle cx="166" cy="74" r="27" fill="#fff"/>
+${g?'<path d="M74 64l20 20m0-20l-20 20M156 64l20 20m0-20l-20 20" stroke="#3a2350" stroke-width="6" stroke-linecap="round"/>':m=='senang'?'<path d="M70 80q14-20 28 0M152 80q14-20 28 0" fill="none" stroke="#3a2350" stroke-width="7" stroke-linecap="round"/>':`<ellipse cx="88" cy="76" rx="${m=='panik'?5:10}" ry="${m=='panik'?7:16}" fill="#3a2350"/><ellipse cx="162" cy="76" rx="${m=='panik'?5:10}" ry="${m=='panik'?7:16}" fill="#3a2350"/><circle cx="92" cy="68" r="4" fill="#fff"/><circle cx="166" cy="68" r="4" fill="#fff"/>`}
+${m=='panik'||g?'<path d="M104 128q10-12 20 0t20 0" fill="none" stroke="#3a2350" stroke-width="5" stroke-linecap="round"/>':'<path d="M98 116q26 24 54 0-6 24-27 24t-27-24z" fill="#3a2350"/><path d="M112 134q13-9 26 0-13 10-26 0z" fill="#ffb3a1"/>'}
+</svg>`};
+const bintang=n=>`<div class="bintang" role="img" aria-label="${n} dari 3 bintang">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z" fill="${i<n?'#ffb400':'#d9cdbb'}" stroke="#3a2350"/></svg>`).join('')}</div>`;
+
+// Suara
+let ac,suara=true;
+const nada=(f,d=.12,t='triangle',ke=f)=>{if(!suara)return;try{ac??=new AudioContext;const o=ac.createOscillator(),g=ac.createGain(),w=ac.currentTime;o.type=t;o.frequency.setValueAtTime(f,w);o.frequency.exponentialRampToValueAtTime(ke,w+d);g.gain.setValueAtTime(.13,w);g.gain.exponentialRampToValueAtTime(.001,w+d);o.connect(g).connect(ac.destination);o.start();o.stop(w+d)}catch{}};
+
+// Keadaan
+let lv=0,isi=[],urut=[],skor=0,skorAwal=0,kombo=1,panas=10,salah=0,main=false,atom=[],serpih=[],esT=7,mood='',goyang=0;
+const tier=()=>lv/5|0, aktif=()=>urut.find(i=>!isi[i]);
+const ganti=m=>{if(m!=mood){mood=m;$('prof').innerHTML=cicak(m)}};
+const hitung=(m,i)=>m.b.reduce((s,b)=>s+(b[0]==i||b[1]==i?b[2]:0),0);
+
+function gambar(svg,m,penuh){
+ const xs=m.a.map(a=>a[1]),ys=m.a.map(a=>a[2]),p=.55,x=Math.min(...xs)-p,y=Math.min(...ys)-p,ak=penuh?-1:aktif();
+ svg.setAttribute('viewBox',[x,y,Math.max(...xs)+p-x,Math.max(...ys)+p-y].join(' '));
+ svg.innerHTML=m.b.map(([i,j,n])=>{const[,a,b]=m.a[i],[,c,d]=m.a[j],l=Math.hypot(c-a,d-b),u=-(d-b)/l*.13,v=(c-a)/l*.13;
+  return[...Array(n)].map((_,q)=>{const o=q-(n-1)/2;return`<path d="M${a+u*o} ${b+v*o}L${c+u*o} ${d+v*o}" stroke="#3a2350" stroke-width=".06"/>`}).join('')}).join('')
+ +m.a.map(([e,a,b],i)=>{const on=penuh||isi[i],r=e=='H'?.27:.33,lihat=on||lv<5;
+  return`${i==ak?`<circle cx="${a}" cy="${b}" r="${r+.1}" fill="#ffc933" stroke="#e3342f" stroke-width=".05"/>`:''}<circle data-i="${i}" cx="${a}" cy="${b}" r="${r}" fill="${on?U[e].w:'#fff8e3'}" stroke="#3a2350" stroke-width=".05" ${on?'':'stroke-dasharray=".11 .07"'}/><text x="${a}" y="${b+.1}" text-anchor="middle" font-size=".3" font-weight="800" fill="${on?U[e].t:'#3a2350'}">${lihat?e:'?'}</text>`}).join('');
+ svg.setAttribute('aria-label',penuh?`Struktur ${m.n}`:`Struktur ${m.n}. Slot menyala punya ${hitung(m,ak)} ikatan${lv<5?', unsur '+U[m.a[ak][0]].n:''}.`);
+}
+function hud(){
+ $('skor').textContent=skor.toLocaleString('id-ID');$('kombo').textContent='x'+kombo;
+ $('termo').firstElementChild.style.height=`max(24px, calc(${panas}% - 10px))`;$('termo').setAttribute('aria-valuenow',Math.round(panas));
+}
+function kunci(){const e=lv==3?['H','Cl']:['H','O','N','C'];$('kunci').innerHTML=e.map(k=>`<span><i style="background:${U[k].w};color:${U[k].t}">${k}</i>${U[k].n}: ${U[k].v} ikatan</span>`).join('')}
+
+// Tabung
+const cv=$('tabung'),cx=cv.getContext('2d');let W=300,H=300,R=24;
+const ukur=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!b.width)return;W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);R=Math.max(22,Math.min(34,Math.sqrt(W*H)/15))};
+const roTabung=new ResizeObserver(ukur);roTabung.observe(cv);
+const acak=a=>a[Math.random()*a.length|0];
+function lahir(e){const t=Math.random()*6.283,v=(pelan?22:[42,58,76][tier()])*(.7+Math.random()*.6);
+ let x,y,n=0;do{x=R+Math.random()*(W-2*R);y=R+Math.random()*(H-2*R)}while(n++<25&&atom.some(a=>Math.hypot(a.x-x,a.y-y)<2.2*R));
+ atom.push({e,x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v,p:Math.random()*6,u:0})}
+function isiTabung(){
+ const ak=aktif();if(ak===undefined)return;const butuh=M[lv].a[ak][0],pool=lv==3?['H','Cl','O']:['H','O','N','C'],mx=Math.min(15,Math.max(8,W*H/(R*R*13)|0));
+ while(atom.filter(a=>a.e==butuh).length<2){if(atom.length>=mx+2){const i=atom.findIndex(a=>U[a.e]&&a.e!=butuh);if(i<0)break;atom.splice(i,1)}lahir(butuh)}
+ while(atom.length<mx)lahir(acak(pool));
+ if(tier()==2&&atom.filter(a=>a.e=='rad').length<2)lahir('rad');
+}
+function lukis(a){
+ const r=R*Math.min(1,a.u*4)*(a.e=='H'?.88:1);if(r<=0)return;cx.save();cx.translate(a.x,a.y);cx.lineWidth=2.5;cx.strokeStyle='#3a2350';cx.lineCap='round';
+ if(a.e=='es'){cx.strokeStyle='#fff';cx.fillStyle='#1b8fc4';cx.beginPath();cx.roundRect(-r,-r,2*r,2*r,r*.3);cx.fill();cx.stroke();cx.lineWidth=3;for(let i=0;i<3;i++){cx.rotate(Math.PI/3);cx.beginPath();cx.moveTo(-r*.6,0);cx.lineTo(r*.6,0);cx.stroke()}cx.restore();return}
+ if(a.e=='rad'){cx.fillStyle='#ff9d00';cx.beginPath();for(let i=0;i<20;i++){const q=i*Math.PI/10+a.p*.4,s=i%2?r*.72:r*1.08;cx.lineTo(Math.cos(q)*s,Math.sin(q)*s)}cx.closePath();cx.fill();cx.stroke();cx.lineWidth=3;cx.beginPath();cx.moveTo(-r*.45,-r*.3);cx.lineTo(-r*.12,-r*.1);cx.moveTo(r*.45,-r*.3);cx.lineTo(r*.12,-r*.1);cx.moveTo(-r*.3,r*.35);cx.lineTo(r*.3,r*.35);cx.stroke();cx.restore();return}
+ const z=U[a.e];
+ for(let i=0;i<z.v;i++){const q=i*6.283/z.v+Math.sin(a.p)*.25-1.57,c=Math.cos(q),s=Math.sin(q);cx.lineWidth=5;cx.beginPath();cx.moveTo(c*r,s*r);cx.lineTo(c*r*1.25,s*r*1.25);cx.stroke();cx.lineWidth=2;cx.fillStyle=z.w;cx.beginPath();cx.arc(c*r*1.32,s*r*1.32,r*.17,0,7);cx.fill();cx.stroke()}
+ cx.lineWidth=2.5;cx.fillStyle=z.w;cx.beginPath();cx.arc(0,0,r,0,7);cx.fill();cx.save();cx.clip();cx.fillStyle='#3a235030';cx.beginPath();cx.arc(0,0,r*1.6,0,7);cx.arc(-r*.3,-r*.3,r*1.12,0,7,true);cx.fill();cx.restore();cx.beginPath();cx.arc(0,0,r,0,7);cx.stroke();
+ cx.fillStyle='#fff';cx.strokeStyle='#3a2350';cx.lineWidth=1.5;for(const s of[-1,1]){cx.fillStyle='#fff';cx.beginPath();cx.arc(s*r*.3,-r*.38,r*.2,0,7);cx.fill();cx.stroke();cx.fillStyle='#3a2350';cx.beginPath();cx.arc(s*r*.3+Math.sign(a.vx)*r*.06,-r*.36,r*.09,0,7);cx.fill()}
+ cx.fillStyle=z.t;cx.font=`800 ${r*.9}px "Baloo 2","Trebuchet MS",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(a.e,0,r*.38);cx.restore();
+}
+const gelembung=[...Array(16)].map(()=>({x:Math.random(),y:Math.random(),r:3+Math.random()*9}));
+let lalu=0;
+function detak(w){
+ const dt=Math.min(.04,(w-lalu)/1000||0);lalu=w;
+ if(main){
+  panas+=dt*(lv?[1.5,1.9,2.1][tier()]:.9);esT-=dt;
+  if(esT<0){esT=11;if(panas>30){lahir('es');atom.at(-1).umur=6}}
+  for(const a of atom){a.x+=a.vx*dt;a.y+=a.vy*dt;a.p+=dt*4;if(a.umur)a.umur-=dt}
+  atom=atom.filter(a=>!('umur'in a)||a.umur>0);
+  for(let i=0;i<atom.length;i++)for(let j=0;j<i;j++){const a=atom[i],b=atom[j],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,o=2.1*R-l;if(o>0){const nx=dx/l,ny=dy/l,k=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;a.x-=nx*o/2;a.y-=ny*o/2;b.x+=nx*o/2;b.y+=ny*o/2;if(k>0){a.vx-=k*nx;a.vy-=k*ny;b.vx+=k*nx;b.vy+=k*ny}}}
+  if(panas>=100){panas=100;kalah()}else if(mood!='senang')ganti(panas>68?'panik':'biasa');
+  hud();
+ }
+ for(const a of atom){a.u+=dt;const q=R*1.1;if(a.x<q){a.x=q;a.vx=Math.abs(a.vx)}if(a.x>W-q){a.x=W-q;a.vx=-Math.abs(a.vx)}if(a.y<q){a.y=q;a.vy=Math.abs(a.vy)}if(a.y>H-q){a.y=H-q;a.vy=-Math.abs(a.vy)}}
+ const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d6f5f1');g.addColorStop(1,panas>68?'#ffb28f':'#86d3da');cx.save();cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ if(goyang>0){goyang-=dt;if(!pelan)cx.translate(Math.sin(w/18)*6*goyang*4,0)}
+ cx.fillStyle='#ffffff80';for(const b of gelembung){if(main&&!pelan){b.y-=dt*.04*(1+panas/25);if(b.y<-.05)b.y=1.05}cx.beginPath();cx.arc(b.x*W,b.y*H,b.r,0,7);cx.fill()}
+ atom.forEach(lukis);
+ serpih=serpih.filter(s=>(s.u-=dt)>0);for(const s of serpih){s.x+=s.vx*dt;s.y+=s.vy*dt;cx.fillStyle=s.w;cx.beginPath();cx.arc(s.x,s.y,7*s.u/.5,0,7);cx.fill()}
+ cx.fillStyle='#ffffff59';cx.beginPath();cx.roundRect(14,16,12,H*.45,6);cx.fill();cx.restore();
+ requestAnimationFrame(detak);
+}
+const pecah=(a,w)=>{for(let i=0;i<12;i++){const q=i*.524;serpih.push({x:a.x,y:a.y,vx:Math.cos(q)*130,vy:Math.sin(q)*130,u:.5,w})}};
+let tMood;const sebentar=m=>{ganti(m);clearTimeout(tMood);tMood=setTimeout(()=>{if(main)ganti('biasa')},700)};
+function ambil(a){
+ if(!main)return;const m=M[lv],ak=aktif();if(ak===undefined)return;
+ if(a.e=='es'){atom=atom.filter(x=>x!=a);panas=Math.max(0,panas-22);pecah(a,'#fff');nada(1200,.25,'sine',500);$('pesan').textContent='Segar! Suhu lab turun.';return hud()}
+ if(a.e==m.a[ak][0]){
+  isi[ak]=1;atom=atom.filter(x=>x!=a);skor+=100*kombo;kombo=Math.min(5,kombo+1);panas=Math.max(0,panas-4);pecah(a,U[a.e].w);nada(330+kombo*90,.14,'triangle',500+kombo*110);sebentar('senang');
+  const habis=aktif()===undefined;gambar($('denah'),m,habis);
+  const c=cv.getBoundingClientRect(),t=$('denah').querySelector(`[data-i="${ak}"]`).getBoundingClientRect(),d=document.createElement('div');
+  if(!pelan){d.className='terbang';d.style.background=U[a.e].w;document.body.append(d);d.animate([{transform:`translate(${c.left+a.x}px,${c.top+a.y}px)`},{transform:`translate(${t.left+t.width/2}px,${t.top+t.height/2}px)`}],{duration:260,easing:'ease-in',fill:'both'}).onfinish=()=>d.remove()}
+  if(habis){main=false;skor+=Math.round(100-panas)*5;hud();setTimeout(menang,650)}else isiTabung();
+ }else{
+  salah++;kombo=1;panas=Math.min(100,panas+(a.e=='rad'?20:13));goyang=.25;nada(180,.25,'sawtooth',70);
+  const n=hitung(m,ak);$('pesan').textContent=a.e=='rad'?'Aduh, itu radikal bebas! Hindari yang berduri.':lv<5?`Itu ${U[a.e].n}. Slot menyala butuh ${m.a[ak][0]}.`:`${U[a.e].n} punya ${U[a.e].v} ikatan. Slot menyala punya ${n} garis.`;
+ }
+ hud();
+}
+cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let t,d=R*1.45;for(const a of atom){const l=Math.hypot(a.x-x,a.y-y);if(l<d){d=l;t=a}}if(t)ambil(t)});
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('dlg').open)return;const k=e.key.toUpperCase();if(k=='P')return jeda();const t=atom.find(a=>a.e==(k=='L'?'Cl':k));if(t&&U[t.e])ambil(t)});
+
+// Layar
+const dlg=$('dlg');dlg.addEventListener('cancel',e=>e.preventDefault());
+function layar(html,kls,aksi){main=false;dlg.className=kls||'';dlg.innerHTML=html;for(const[id,f]of Object.entries(aksi))$(id).onclick=f;if(!dlg.open)dlg.showModal();dlg.scrollTop=0;dlg.querySelector('h2').tabIndex=-1;dlg.querySelector('h2').focus()}
+const lanjut=()=>{dlg.close();lalu=performance.now();main=true};
+function mulai(i,s=0){lv=i;isi=[];kombo=1;salah=0;skor=skorAwal=s;panas=8;esT=7;atom=[];serpih=[];mood='';ganti('biasa');
+ const m=M[lv];urut=m.a.map((_,i)=>i);if(lv>4)urut.sort(()=>Math.random()-.5);
+ $('judul').textContent=`${lv+1}. ${m.n}`;
+ const tip=lv==0?'Slot yang menyala butuh H. Ketuk atom H di tabung! ':lv==5?'Simbolnya disembunyikan! Hitung garis di slot menyala, lalu cari atom dengan ikatan sebanyak itu. ':lv==10?'Awas radikal bebas berduri, jangan disentuh! ':'';
+ $('pesan').textContent=tip||m.k;gambar($('denah'),m);kunci();hud();if(dlg.open)dlg.close();ukur();isiTabung();lalu=performance.now();main=true}
+function menang(){
+ const m=M[lv],b=salah==0?3:salah<3?2:1;data.bintang[lv]=Math.max(b,data.bintang[lv]||0);data.rekor=Math.max(data.rekor,skor);simpan();[523,659,784].forEach((f,i)=>setTimeout(()=>nada(f,.2),i*110));
+ const akhir=lv==M.length-1;
+ layar(`<h2>${akhir?'Semua molekul terakit!':m.n+' jadi!'}</h2>${bintang(b)}<svg id="hasil" role="img"></svg><p><b>${m.n}, ${rumus(m.f)}.</b> ${m.s}</p><p>Skor <b>${skor.toLocaleString('id-ID')}</b>, rekor <b>${data.rekor.toLocaleString('id-ID')}</b></p><div class="aksi"><button id="a1">${akhir?'Buka buku lab':'Molekul berikutnya'}</button><button class="dua" id="a2">Ulangi</button></div>`,'',{a1:()=>akhir?buku(judul):mulai(lv+1,skor),a2:()=>mulai(lv,skorAwal)});
+ gambar($('hasil'),m,true)}
+function kalah(){main=false;ganti('gosong');nada(160,.6,'sawtooth',40);
+ layar(`<h2>Duar! Lab kepanasan</h2><div style="width:190px;margin-inline:auto">${cicak('gosong')}</div><p>Atom yang salah membuat suhu naik cepat. Hitung dulu garis ikatannya, dan tangkap kubus es untuk mendinginkan lab.</p><div class="aksi"><button id="a1">Coba lagi</button><button class="dua" id="a2">Ke layar awal</button></div>`,'',{a1:()=>mulai(lv,skorAwal),a2:judul})}
+function jeda(){if(!main)return;layar('<h2>Istirahat dulu</h2><p>Suhu lab berhenti naik selama jeda.</p><div class="aksi"><button id="a1">Lanjut main</button><button class="dua" id="a2">Ke layar awal</button></div>','',{a1:lanjut,a2:judul})}
+function buku(kembali){
+ const j=Object.keys(data.bintang).length,n=berikut();
+ layar(`<h2>Buku lab</h2><p>${j} dari ${M.length} molekul ditemukan. Pilih satu untuk memainkannya.</p><div id="buku">${M.map((m,i)=>{const s=data.bintang[i];return`<button data-m="${i}" ${s||i==n?'':'disabled'}><strong>${s?rumus(m.f):'?'}</strong>${s?m.n:i==n?'Mainkan sekarang':'Belum terbuka'}${s?bintang(s):''}</button>`}).join('')}</div><div class="aksi"><button class="dua" id="a1">Kembali</button></div>`,'lebar',{a1:kembali});
+ $('buku').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled)mulai(+b.dataset.m)}}
+function judul(){const n=berikut(),ada=Object.keys(data.bintang).length;
+ layar(`<div><section><h2>Lab Cicak</h2><p>Prof. Cicak mau merakit 15 molekul. Tangkap atom yang tepat sebelum labnya kepanasan!</p><div class="aksi"><button id="a1">${ada&&n?'Lanjut ke molekul '+(n+1):'Mulai meracik'}</button><button class="dua" id="a2">Buku lab</button></div></section>${cicak('biasa')}</div>`,'poster',{a1:()=>mulai(n),a2:()=>buku(judul)})}
+$('bJeda').onclick=jeda;$('bBuku').onclick=()=>{if(main)buku(lanjut)};
+$('bSuara').onclick=e=>{suara=!suara;e.target.textContent='Suara: '+(suara?'nyala':'mati');e.target.setAttribute('aria-pressed',suara)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)jeda()});
+const boot=d=>{mulai(d?.lv??berikut(),d?.skor||0);if(d?.mulai)jeda();else judul();requestAnimationFrame(detak)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv,skor:skorAwal,mulai:!dlg.classList.contains('poster')}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>

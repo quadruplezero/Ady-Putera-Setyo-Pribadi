@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Lab Cicak</title>
-<meta name="claude:search" content="Lab Cicak adalah game sains berbahasa Indonesia. Pemain menembak atom di tabung kaca dengan meriam untuk merakit 15 molekul, menghitung ikatan tiap atom, menghalau radikal bebas, mencampur ramuan di kuali, dan mencoba tiga percobaan di meja eksperimen: wujud zat, asam-basa, dan gunung api. Bergaya kartun kuning cerah dengan profesor cicak. Game edukasi kimia, puzzle molekul, tembak-tembakan, arcade.">
+<meta name="claude:search" content="Lab Cicak adalah game sains berbahasa Indonesia. Pemain menembak atom di tabung kaca dengan meriam untuk merakit 15 molekul, menghitung ikatan tiap atom, menghalau radikal bebas, mencampur ramuan di kuali, dan mencoba tiga percobaan di meja eksperimen: wujud zat, asam-basa, dan gunung api. Ada juga kuis sains pilihan ganda. Bergaya kartun kuning cerah dengan profesor cicak. Game edukasi kimia, puzzle molekul, tembak-tembakan, arcade.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
@@ -69,10 +69,17 @@ button:disabled{cursor:default}#aduk:disabled{background:#d9cdbb;color:#5d4a6c;b
 #kendali{display:grid;gap:12px}#kendali label{display:grid;font-weight:700}#pilih{display:flex;flex-wrap:wrap;gap:8px}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--merah);cursor:pointer}
 #ucap{display:flex;gap:10px;align-items:center}#ucap svg{width:76px;flex:none}#ucap p{background:var(--ungu);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;flex:1;min-height:3.6em}
+#topik{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}#topik button{background:#fff;color:var(--ungu);box-shadow:0 4px 0 #dfd0a4;text-align:left;padding:14px;font-size:19px}#topik span{display:block;font-size:15px;font-weight:500;margin-top:2px}
+.cek{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}.cek input{width:24px;height:24px;accent-color:var(--merah);margin:0}
+#titik{display:flex;gap:6px}#titik i{flex:1;height:12px;border-radius:6px;background:#e3d5ae}#titik .ini{background:var(--kuning);outline:2px solid var(--ungu)}#titik .ya{background:#1f7a33}#titik .tidak{background:var(--merah)}
+#soal{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center;background:var(--ungu);color:#fff;border-radius:22px;padding:14px 20px;min-height:180px}#soal h3{margin:0;font-size:25px;line-height:1.2}
+#waktu{height:10px;border-radius:5px;background:#e3d5ae;overflow:hidden}#waktu i{display:block;height:100%;background:var(--merah)}
+#jawab{display:grid;grid-template-columns:1fr 1fr;gap:10px}#jawab button{background:#fff;color:var(--ungu);box-shadow:0 4px 0 #dfd0a4;text-align:left;min-height:56px}#jawab button:disabled{opacity:.55;box-shadow:none}#jawab .ya:disabled,#jawab .tidak:disabled{opacity:1;color:#fff}#jawab .ya{background:#1f7a33}#jawab .tidak{background:#c22a26}
+#jelas{min-height:4.4em}
 .terbang{position:fixed;width:36px;height:36px;margin:-18px;border-radius:50%;border:3px solid var(--ungu);pointer-events:none;z-index:5}
 @media(max-width:680px){
 #mesin{grid-template:auto minmax(0,34%) minmax(0,1fr) auto/minmax(0,1fr);padding:10px;gap:9px}
-header{gap:6px 10px}header h1{display:none}header span{flex:1 1 40%}header b{font-size:18px}header button{padding:4px 6px;font-size:15px;flex:1 1 20%}#sabuk{gap:5px}#sabuk button{padding:2px;gap:2px}#sabuk svg{height:30px;width:22px}#meja,#eks{grid-template-columns:minmax(0,1fr);gap:8px}#adegan{max-height:210px}#tab{gap:6px}#tab button{font-size:15px;padding:6px 9px}#ucap{position:sticky;top:-12px;z-index:2;background:var(--krem);padding-block:6px}#ucap svg{width:54px}#ucap p{font-size:15px;line-height:1.3;padding:8px 12px;min-height:5em}#bEks{display:none}#kuali{max-height:190px}
+header{gap:6px 10px}header h1{display:none}header span{flex:1 1 40%}header b{font-size:18px}header button{padding:4px 6px;font-size:15px;flex:1 1 20%}#sabuk{gap:5px}#sabuk button{padding:2px;gap:2px}#sabuk svg{height:30px;width:22px}#meja,#eks{grid-template-columns:minmax(0,1fr);gap:8px}#adegan{max-height:210px}#tab{gap:6px}#tab button{font-size:15px;padding:6px 9px}#ucap{position:sticky;top:-12px;z-index:2;background:var(--krem);padding-block:6px}#ucap svg{width:54px}#ucap p{font-size:15px;line-height:1.3;padding:8px 12px;min-height:5em}#bEks,#bKuis{display:none}#soal{grid-template-columns:70px minmax(0,1fr);gap:10px;padding:12px;min-height:130px}#soal h3{font-size:19px}#jawab{grid-template-columns:minmax(0,1fr);gap:8px}#jawab button{min-height:46px}#kuali{max-height:190px}
 #kerja{padding:10px 12px;gap:4px}#kerja h2{font-size:21px}#bicara svg{width:62px}#pesan{padding:7px 11px;font-size:15px;line-height:1.25}
 #rumah{padding:9px;gap:8px;grid-template:minmax(0,1fr) auto/24px minmax(0,1fr)}footer{font-size:14px;gap:4px 12px}
 .poster{background:radial-gradient(circle at 50% 28%,#ffe48a 0 30%,#ffd658 30.2% 48%,var(--kuning) 48.2%)}
@@ -82,7 +89,7 @@ header{gap:6px 10px}header h1{display:none}header span{flex:1 1 40%}header b{fon
 </style></head><body>
 <main id="mesin">
 <header><h1>Lab Cicak</h1><span>Skor <b id="skor">0</b></span><span>Kombo <b id="kombo">x1</b></span>
-<button class="dua" id="bRamuan">Ramuan</button><button class="dua" id="bEks">Eksperimen</button><button class="dua" id="bBuku">Buku</button><button class="dua" id="bSuara">Suara</button><button class="dua" id="bJeda">Jeda</button></header>
+<button class="dua" id="bRamuan">Ramuan</button><button class="dua" id="bEks">Eksperimen</button><button class="dua" id="bKuis">Kuis</button><button class="dua" id="bBuku">Buku</button><button class="dua" id="bSuara">Suara</button><button class="dua" id="bJeda">Jeda</button></header>
 <section id="kerja"><h2 id="judul"></h2><svg id="denah" role="img"></svg><div id="bicara"><span id="prof"></span><p id="pesan" aria-live="polite"></p></div></section>
 <section id="rumah"><div id="termo" role="meter" aria-label="Suhu lab" aria-valuemin="0" aria-valuemax="100"><i></i></div><canvas id="tabung" tabindex="0" role="img" aria-label="Tabung berisi atom dan meriam. Ketuk untuk menembak. Di keyboard: panah kiri dan kanan membidik, spasi menembak, H, O, N, C, L menembak unsur itu, R menembak radikal, 1 sampai 5 memakai ramuan."></canvas><div id="sabuk"></div></section>
 <footer id="kunci"></footer>
@@ -113,7 +120,7 @@ const M=[
 const rumus=f=>f.replace(/\d/g,d=>'<tspan>'+'₀₁₂₃₄₅₆₇₈₉'[d]+'</tspan>').replace(/<\/?tspan>/g,'');
 const pelan=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let data={bintang:{},rekor:0};try{data={...data,...JSON.parse(localStorage.labCicak||'{}')}}catch{}
-if(!data.stok){data.stok={};for(const i in data.bintang)data.stok[i]=1}data.ramuan??={};data.resep??={};data.eks??={};
+if(!data.stok){data.stok={};for(const i in data.bintang)data.stok[i]=1}data.ramuan??={};data.resep??={};data.eks??={};data.kuis??={};
 const simpan=()=>{try{localStorage.labCicak=JSON.stringify(data)}catch{}};
 const berikut=()=>{const i=M.findIndex((_,i)=>!data.bintang[i]);return i<0?0:i};
 
@@ -301,7 +308,7 @@ function menang(){
  gambar($('hasil'),m,true)};tampil()}
 function kalah(){main=false;ganti('gosong');nada(160,.6,'sawtooth',40);
  layar(`<h2>Duar! Lab kepanasan</h2><div style="width:190px;margin-inline:auto">${cicak('gosong')}</div><p>Atom yang salah membuat suhu naik cepat. Hitung dulu garis ikatannya, tembak kubus es, dan pakai ramuan saat terdesak.</p><div class="aksi"><button id="a1">Coba lagi</button><button class="dua" id="a2">Ke layar awal</button></div>`,'',{a1:()=>mulai(lv,skorAwal),a2:judul})}
-function jeda(){if(!main)return;layar('<h2>Istirahat dulu</h2><p>Suhu lab berhenti naik selama jeda.</p><div class="aksi"><button id="a1">Lanjut main</button><button class="dua" id="a3">Meja eksperimen</button><button class="dua" id="a2">Ke layar awal</button></div>','',{a1:lanjut,a2:judul,a3:()=>eksperimen(lanjut)})}
+function jeda(){if(!main)return;layar('<h2>Istirahat dulu</h2><p>Suhu lab berhenti naik selama jeda.</p><div class="aksi"><button id="a1">Lanjut main</button><button class="dua" id="a3">Meja eksperimen</button><button class="dua" id="a4">Kuis</button><button class="dua" id="a2">Ke layar awal</button></div>','',{a1:lanjut,a2:judul,a3:()=>eksperimen(lanjut),a4:()=>kuis(lanjut)})}
 function buku(kembali){
  const j=Object.keys(data.bintang).length,n=berikut();
  layar(`<h2>Buku lab</h2><p>${j} dari ${M.length} molekul ditemukan. Pilih satu untuk memainkannya.</p><div id="buku">${M.map((m,i)=>{const s=data.bintang[i];return`<button data-m="${i}" ${s||i==n?'':'disabled'}><strong>${s?rumus(m.f):'?'}</strong>${s?m.n:i==n?'Mainkan sekarang':'Belum terbuka'}${s?bintang(s):''}</button>`}).join('')}</div><div class="aksi"><button class="dua" id="a1">Kembali</button></div>`,'lebar',{a1:kembali});
@@ -390,9 +397,93 @@ function eksperimen(kembali){
    const sisa=h.rapi?'Bahan hampir habis bereaksi.':h.sisaG>.01?`Sisa ${koma(h.sisaG)} g soda kue karena cukanya kurang.`:`Sisa ${koma(h.sisaMl,0)} mL cuka karena soda kuenya kurang.`,hasil=`Terbentuk ${koma(h.gas,2)} liter CO₂. ${sisa}`;
    if(h.rapi&&Math.abs(h.gas-TARGET[t])<=.1){const b=hadiah('g'+t,5);t=(t+1)%TARGET.length;kata(`Pas! ${hasil}${b} ${misi()}`,'senang')}else kata(`${hasil} ${misi()}`)}}
  jumlah();buka(0)}
+// Kuis: [pertanyaan, jawaban benar, tiga pengecoh, penjelasan]
+const KUIS=[
+{n:'Kimia',q:[
+['Berapa ikatan yang biasanya dibentuk atom karbon?','4','1','2','3','Karbon punya 4 elektron valensi, jadi ia biasanya membentuk 4 ikatan.'],
+['Apa lambang unsur emas?','Au','Ag','Em','Fe','Au berasal dari kata Latin aurum. Ag adalah perak dan Fe adalah besi.'],
+['Berapa pH air murni pada suhu 25 °C?','7','0','5','14','pH 7 berarti netral. Di bawahnya asam, di atasnya basa.'],
+['Proses gas berubah menjadi cair disebut apa?','Mengembun','Menguap','Menyublim','Membeku','Embun pagi terbentuk saat uap air di udara mengembun.'],
+['Partikel apa yang bermuatan negatif?','Elektron','Proton','Neutron','Inti atom','Proton bermuatan positif, sedangkan neutron tidak bermuatan.'],
+['Garam dapur tersusun dari natrium dan apa?','Klorin','Kalsium','Karbon','Oksigen','Garam dapur adalah natrium klorida, NaCl.'],
+['Nomor atom menunjukkan jumlah apa?','Proton','Neutron','Molekul','Ikatan','Jumlah proton menentukan jenis unsurnya. Hidrogen punya 1, oksigen punya 8.'],
+['Gas apa yang paling banyak di udara?','Nitrogen','Oksigen','Karbon dioksida','Argon','Sekitar 78% udara kering adalah nitrogen.'],
+['Mana yang termasuk perubahan kimia?','Kertas terbakar','Es mencair','Gula larut','Kaca pecah','Terbakar menghasilkan zat baru, seperti abu dan gas. Tiga lainnya perubahan fisika.'],
+['Karat besi terbentuk saat besi bereaksi dengan air dan apa?','Oksigen','Nitrogen','Helium','Hidrogen','Karat adalah oksida besi yang mengikat air.'],
+['Berapa jumlah atom dalam satu molekul air?','3','1','2','4','H₂O terdiri dari 2 atom hidrogen dan 1 atom oksigen.'],
+['Cara memisahkan garam dari air laut di tambak garam adalah...','Penguapan','Penyaringan','Pengayakan','Magnet','Air menguap oleh panas matahari dan garamnya tertinggal.']]},
+{n:'Fisika',q:[
+['Apa satuan gaya dalam sistem internasional?','Newton','Joule','Watt','Pascal','Joule untuk energi, watt untuk daya, dan pascal untuk tekanan.'],
+['Mana yang merambat paling cepat?','Cahaya','Suara','Peluru','Pesawat jet','Cahaya menempuh sekitar 300.000 km per detik di ruang hampa.'],
+['Mengapa sendok di gelas berisi air tampak bengkok?','Pembiasan cahaya','Pemantulan bunyi','Gaya magnet','Pemuaian logam','Cahaya berbelok saat berpindah dari air ke udara.'],
+['Suara tidak dapat merambat di mana?','Ruang hampa','Air','Besi','Udara','Suara butuh zat perantara untuk bergetar.'],
+['Benda terapung di air jika massa jenisnya...','Lebih kecil dari air','Lebih besar dari air','Dua kali air','Tidak terbatas','Es terapung karena massa jenisnya sekitar 0,92 kali air.'],
+['Alat apa yang mengukur kuat arus listrik?','Amperemeter','Termometer','Barometer','Neraca','Amperemeter dipasang seri dalam rangkaian.'],
+['Energi yang dimiliki benda karena geraknya disebut energi...','Kinetik','Potensial','Kimia','Nuklir','Makin cepat dan makin besar massanya, makin besar energi kinetiknya.'],
+['Panas matahari sampai ke Bumi melalui...','Radiasi','Konduksi','Konveksi','Gesekan','Radiasi tidak butuh zat perantara, jadi bisa melewati ruang hampa.'],
+['Kutub utara magnet didekatkan ke kutub utara magnet lain. Apa yang terjadi?','Tolak-menolak','Tarik-menarik','Diam saja','Keduanya meleleh','Kutub sejenis tolak-menolak, kutub berbeda tarik-menarik.'],
+['Gaya apa yang memperlambat bola yang menggelinding di rumput?','Gaya gesek','Gaya magnet','Gaya pegas','Gaya listrik','Rumput yang kasar memberi gesekan lebih besar daripada lantai licin.'],
+['Bahan mana yang menghantarkan listrik dengan baik?','Tembaga','Karet','Kayu kering','Plastik','Karena itu kabel berinti tembaga dan berbungkus plastik.'],
+['Mobil menempuh 120 km dalam 2 jam. Berapa kelajuan rata-ratanya?','60 km/jam','30 km/jam','120 km/jam','240 km/jam','Kelajuan adalah jarak dibagi waktu: 120 ÷ 2 = 60.']]},
+{n:'Biologi',q:[
+['Di bagian sel mana fotosintesis terjadi?','Kloroplas','Mitokondria','Inti sel','Vakuola','Kloroplas berisi klorofil, zat hijau yang menangkap cahaya.'],
+['Organ apa yang memompa darah ke seluruh tubuh?','Jantung','Paru-paru','Hati','Ginjal','Jantung manusia punya empat ruang.'],
+['Mengapa cicak memutuskan ekornya?','Untuk mengecoh pemangsa','Karena lapar','Untuk bertelur','Karena kedinginan','Ini disebut autotomi. Ekor yang putus masih bergerak, dan nanti tumbuh lagi.'],
+['Hewan mana yang termasuk mamalia?','Lumba-lumba','Hiu','Penguin','Buaya','Lumba-lumba bernapas dengan paru-paru dan menyusui anaknya.'],
+['Sel darah apa yang membawa oksigen?','Sel darah merah','Sel darah putih','Keping darah','Sel saraf','Hemoglobin di dalamnya mengikat oksigen.'],
+['Perubahan bentuk ulat menjadi kupu-kupu disebut...','Metamorfosis','Fotosintesis','Respirasi','Adaptasi','Urutannya telur, ulat, kepompong, lalu kupu-kupu.'],
+['Vitamin apa yang dibentuk kulit dengan bantuan sinar matahari?','Vitamin D','Vitamin A','Vitamin B12','Vitamin C','Vitamin D membantu tubuh menyerap kalsium.'],
+['Bagian tumbuhan mana yang menyerap air dari tanah?','Akar','Bunga','Daun','Buah','Rambut akar memperluas permukaan penyerapan.'],
+['Hewan yang memakan tumbuhan dan daging disebut...','Omnivora','Herbivora','Karnivora','Produsen','Contohnya ayam, beruang, dan manusia.'],
+['Molekul apa yang menyimpan informasi genetik?','DNA','Glukosa','Lemak','Air','DNA berbentuk heliks ganda, mirip tangga terpilin.'],
+['Di mana pertukaran oksigen dan karbon dioksida terjadi di paru-paru?','Alveolus','Trakea','Laring','Diafragma','Alveolus adalah kantong udara kecil berdinding sangat tipis.'],
+['Apa peran jamur dan bakteri pengurai dalam ekosistem?','Dekomposer','Produsen','Pemangsa puncak','Penyerbuk','Mereka mengembalikan zat hara dari sisa makhluk hidup ke tanah.']]},
+{n:'Bumi dan antariksa',q:[
+['Planet mana yang terbesar di tata surya?','Jupiter','Saturnus','Bumi','Neptunus','Massa Jupiter lebih dari dua kali gabungan semua planet lain.'],
+['Apa penyebab siang dan malam?','Rotasi Bumi','Revolusi Bumi','Gerhana','Gravitasi Bulan','Bumi berputar pada porosnya sekitar sekali dalam 24 jam.'],
+['Matahari termasuk benda langit apa?','Bintang','Planet','Satelit','Komet','Matahari bersinar karena fusi hidrogen menjadi helium di intinya.'],
+['Mengapa Indonesia punya banyak gunung api?','Terletak di pertemuan lempeng','Dekat kutub','Udaranya panas','Banyak hutannya','Indonesia termasuk Cincin Api Pasifik.'],
+['Batuan yang terbentuk dari magma yang membeku disebut batuan...','Beku','Sedimen','Metamorf','Kapur','Contohnya granit, basal, dan obsidian.'],
+['Gerhana matahari terjadi saat...','Bulan di antara Matahari dan Bumi','Bumi di antara Matahari dan Bulan','Matahari di antara Bumi dan Bulan','Mars menutupi Matahari','Bayangan Bulan jatuh ke sebagian permukaan Bumi.'],
+['Alat apa yang mencatat getaran gempa?','Seismograf','Higrometer','Anemometer','Teleskop','Higrometer mengukur kelembapan dan anemometer mengukur kecepatan angin.'],
+['Planet mana yang paling dekat dengan Matahari?','Merkurius','Venus','Mars','Bumi','Meski paling dekat, Merkurius bukan yang terpanas. Itu Venus.'],
+['Lapisan mana yang banyak menyerap sinar ultraviolet?','Lapisan ozon','Awan','Kerak Bumi','Inti Bumi','Sebagian besar ozon berada di stratosfer.'],
+['Apa penyebab utama pasang surut air laut?','Gravitasi Bulan','Angin','Ikan besar','Gempa','Matahari juga berpengaruh, tetapi pengaruh Bulan lebih besar.'],
+['Berapa lama Bumi mengelilingi Matahari?','Sekitar 365 hari','24 jam','Sekitar 30 hari','10 tahun','Tepatnya sekitar 365,25 hari, karena itu ada tahun kabisat.'],
+['Lapisan Bumi yang kita pijak disebut...','Kerak','Mantel','Inti luar','Inti dalam','Kerak adalah lapisan terluar dan paling tipis.']]}
+];
+const kocok=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let pakaiWaktu=true;
+function kuis(kembali){
+ const topik=[...KUIS,{n:'Campuran',q:KUIS.flatMap(t=>t.q)}];
+ layar(`<h2>Kuis Prof. Cicak</h2><p>Pilih topik, lalu jawab 10 pertanyaan. Benar 7 atau lebih dapat 1 bahan ramuan, benar semua dapat 3.</p><div id="topik">${topik.map((t,i)=>`<button data-t="${i}">${t.n}<span>${data.kuis[i]===undefined?'Belum dicoba':`Terbaik ${data.kuis[i]} dari 10`}</span></button>`).join('')}</div><label class="cek" for="pakai"><input type="checkbox" id="pakai" ${pakaiWaktu?'checked':''}>Pakai batas waktu 25 detik per soal</label><div class="aksi"><button class="dua" id="a1">Kembali</button></div>`,'lebar',{a1:kembali});
+ $('pakai').onchange=e=>{pakaiWaktu=e.target.checked};
+ $('topik').onclick=e=>{const b=e.target.closest('[data-t]');if(b)ronde(+b.dataset.t)};
+ function ronde(t){
+  const soal=kocok(topik[t].q).slice(0,10),hasil=[];let bantuan=true;
+  const tanya=()=>{
+   const no=hasil.length,[q,benar,a,b,c,ket]=soal[no],opsi=kocok([benar,a,b,c]);let sisa=25,selesai=false;
+   layar(`<h2 style="font-size:26px">${topik[t].n}: soal ${no+1} dari 10</h2><div id="titik" aria-hidden="true">${soal.map((_,i)=>`<i class="${i==no?'ini':hasil[i]===undefined?'':hasil[i]?'ya':'tidak'}"></i>`).join('')}</div><div id="soal"><span id="wajah">${cicak('biasa')}</span><h3>${q}</h3></div>${pakaiWaktu?'<div id="waktu"><i style="width:100%"></i></div>':''}<div id="jawab">${opsi.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div><p id="jelas" aria-live="polite"></p><div class="aksi"><button id="a1" hidden>${no==9?'Lihat hasil':'Soal berikutnya'}</button><button class="dua" id="a2" ${bantuan?'':'disabled'}>Buang 2 jawaban salah</button><button class="dua" id="a3">Keluar</button></div>`,'lebar',{a1:()=>hasil.length<10?tanya():akhir(),a2:()=>{if(selesai)return;bantuan=false;$('a2').disabled=true;kocok(tombol.filter((_,i)=>opsi[i]!=benar)).slice(0,2).forEach(b=>b.disabled=true)},a3:()=>kuis(kembali)});
+   const kotak=$('jawab'),tombol=[...kotak.children];
+   const pilih=i=>{if(selesai||(i>=0&&tombol[i].disabled))return;selesai=true;const ya=opsi[i]==benar;hasil.push(ya);
+    tombol.forEach((b,j)=>{b.disabled=true;if(opsi[j]==benar)b.className='ya';else if(j==i)b.className='tidak'});
+    $('titik').children[no].className=ya?'ya':'tidak';$('wajah').innerHTML=cicak(ya?'senang':'panik');
+    $('jelas').innerHTML=`<b>${ya?'Benar!':i<0?`Waktu habis. Jawabannya: ${benar}.`:`Belum tepat. Jawabannya: ${benar}.`}</b> ${ket}`;
+    ya?(nada(523,.15),setTimeout(()=>nada(784,.2),110)):nada(180,.3,'sawtooth',70);
+    $('a2').hidden=true;$('a1').hidden=false;$('a1').focus();$('a1').scrollIntoView({block:'nearest'})};
+   kotak.onclick=e=>{const b=e.target.closest('[data-o]');if(b)pilih(+b.dataset.o)};
+   document.onkeydown=e=>{if(kotak.isConnected&&dlg.open&&!e.repeat&&e.key>='1'&&e.key<='4')pilih(e.key-1)};
+   if(pakaiWaktu){const jam=setInterval(()=>{if(selesai||!kotak.isConnected||!dlg.open)return clearInterval(jam);if(document.hidden)return;sisa-=.1;$('waktu').firstElementChild.style.width=Math.max(0,sisa*4)+'%';if(sisa<=0)pilih(-1)},100)}};
+  const akhir=()=>{
+   const n=hasil.filter(Boolean).length,kali=n==10?3:n>=7?1:0,dapat=[];
+   for(let i=0;i<kali;i++){const m=acak([0,1,1,2,3,4,5,8,13]);dapat.push(M[m].n);data.stok[m]=(data.stok[m]||0)+1}
+   data.kuis[t]=Math.max(n,data.kuis[t]||0);simpan();if(kali)[523,659,784].forEach((f,i)=>setTimeout(()=>nada(f,.2),i*110));
+   layar(`<h2>${n} dari 10 benar</h2><div style="width:180px;margin-inline:auto">${cicak(n>=7?'senang':n>3?'biasa':'panik')}</div>${bintang(n==10?3:n>=7?2:n>=4?1:0)}<p>${n==10?'Sempurna! Kamu pantas memakai jas lab.':n>=7?'Hebat! Tinggal sedikit lagi menuju sempurna.':'Coba lagi, penjelasan tadi pasti membantu.'}</p><p>${kali?`Bahan ramuan: <b>+ ${dapat.join(', ')}</b>`:'Jawab benar minimal 7 untuk mendapat bahan ramuan.'}</p><div class="aksi"><button id="a1">Main lagi</button><button class="dua" id="a2">Pilih topik</button><button class="dua" id="a3">Meja ramuan</button></div>`,'',{a1:()=>ronde(t),a2:()=>kuis(kembali),a3:()=>meja(()=>kuis(kembali))})};
+  tanya()}
+}
 function judul(){const n=berikut(),ada=Object.keys(data.bintang).length;
- layar(`<div><section><h2>Lab Cicak</h2><p>Prof. Cicak mau merakit 15 molekul. Tembak atom yang tepat, halau radikal bebas, dan racik ramuan sebelum labnya kepanasan!</p><div class="aksi"><button id="a1">${ada&&n?'Lanjut ke molekul '+(n+1):'Mulai meracik'}</button><button class="dua" id="a4">Meja eksperimen</button><button class="dua" id="a3">Meja ramuan</button><button class="dua" id="a2">Buku lab</button></div></section>${cicak('biasa')}</div>`,'poster',{a1:()=>mulai(n),a2:()=>buku(judul),a3:()=>meja(judul),a4:()=>eksperimen(judul)})}
-$('bJeda').onclick=jeda;$('bEks').onclick=()=>{if(main)eksperimen(lanjut)};$('bRamuan').onclick=()=>{if(main)meja(lanjut)};$('bBuku').onclick=()=>{if(main)buku(lanjut)};
+ layar(`<div><section><h2>Lab Cicak</h2><p>Prof. Cicak mau merakit 15 molekul. Tembak atom yang tepat, halau radikal bebas, dan racik ramuan sebelum labnya kepanasan!</p><div class="aksi"><button id="a1">${ada&&n?'Lanjut ke molekul '+(n+1):'Mulai meracik'}</button><button class="dua" id="a4">Meja eksperimen</button><button class="dua" id="a3">Meja ramuan</button><button class="dua" id="a5">Kuis</button><button class="dua" id="a2">Buku lab</button></div></section>${cicak('biasa')}</div>`,'poster',{a1:()=>mulai(n),a2:()=>buku(judul),a3:()=>meja(judul),a4:()=>eksperimen(judul),a5:()=>kuis(judul)})}
+$('bJeda').onclick=jeda;$('bKuis').onclick=()=>{if(main)kuis(lanjut)};$('bEks').onclick=()=>{if(main)eksperimen(lanjut)};$('bRamuan').onclick=()=>{if(main)meja(lanjut)};$('bBuku').onclick=()=>{if(main)buku(lanjut)};
 $('bSuara').onclick=e=>{suara=!suara;e.target.textContent=suara?'Suara':'Bisu'};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)jeda()});
 const boot=d=>{mulai(d?.lv??berikut(),d?.skor||0);if(d?.mulai)jeda();else judul();requestAnimationFrame(detak)};
